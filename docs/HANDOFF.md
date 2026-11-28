@@ -267,3 +267,7 @@ RC4 real PC staging PASS (2026-11-28): owner supplied verified script SHA, 14/14
 
 ## RC4 — USB attempt stopped at installed preflight
 Owner reported exact USB controller hash and preflight-before RC=1, status BLOCKED. Source review confirms remote workspace creation and USB push occur only after installed preflight and initial snapshot. No transfer attempted; final unchanged-state checks were not reached. Exact STOP reason not supplied. Retrieve preflight-before.stdout and .stderr from the existing owner evidence directory before selecting corrective action. Do not relax gates, clear locks or repeat physical cycles. V4.3 restoration after the earlier storage cycle is still unconfirmed.
+
+
+## RC4 — USB preflight STOP reason established
+Owner supplied preflight log: checks through GLOBAL_SERVICE passed, STOP=LEGACY_LOCK; stderr empty. Owner also reports V4.3 still disabled in Magisk. This is consistent with the previous storage cycle retaining its exclusion lock until reboot, but the exact lock identity is not independently confirmed by the supplied log. Normal re-enable of V4.3 and normal reboot, allow health commitment, then retry USB bench. Do not manually remove locks or relax the preflight. No transfer or restoration observed yet.

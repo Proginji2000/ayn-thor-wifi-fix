@@ -802,8 +802,10 @@
         "owner_attempted": true,
         "owner_attempt_status": "blocked_before_transfer",
         "preflight_before_rc": 1,
-        "preflight_stop_reason": null,
-        "usb_transfer_pass": false
+        "preflight_stop_reason": "LEGACY_LOCK",
+        "usb_transfer_pass": false,
+        "owner_reported_v43_disabled": true,
+        "exact_lock_identity_confirmed": false
       }
     }
   }
