@@ -1,6 +1,6 @@
 # V3.7 — Independent firmware recovery gate
 
-**Current status (2026-11-28):** historical evidence below is retained. V4.3 RC1 owner lifecycle is qualified; public installer and independent recovery remain unqualified. See [community release gates](COMMUNITY_RELEASE.md) and [community guides](community/en.md).
+**Current status (2026-11-28):** The [public Permanent RC3 prerelease](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/tag/v1.0.0-rc.3) includes the Windows installer and V4.3 module. Owner reference acceptance passed; independent recovery and full vendor rights remain unverified. See [current V1 status](V1_RELEASE.md) and [user guide](community/en.md). Historical evidence and decisions below are retained; do not combine editions.
 
 Status: BLOCKED for boot modification. Last verified device state: stock .377, slot a, PCI auto. Normal and watchdog-expiry volatile rollback PASS. Both init_boot backups (8 MiB each) and bootloader Fastboot transport previously verified. Actual partition restoration and full recovery remain untested.
 
