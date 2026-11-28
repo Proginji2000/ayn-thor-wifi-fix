@@ -1,5 +1,7 @@
 # Permanent Wi-Fi patch — persistence qualification
 
+> **2026-11-28 update:** Historical qualification plan; the exact reference-device permanent lifecycle and RC3 stabilization have subsequently passed. See [current V1 status](V1_RELEASE.md). Do not interpret old gate decisions as current release availability.
+
 ## Product goal
 Install once; corrected Wi-Fi code active automatically on every full boot; no PC, manual recovery script or daily user action after installation. Preserve stock PCI runtime PM (auto). Provide a reversible installation, uninstall, firmware compatibility gates and a reproducible patch from the user's own supported firmware artifacts; do not redistribute proprietary binaries. Native vendor integration is the preferred ultimate solution.
 
