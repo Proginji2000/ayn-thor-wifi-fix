@@ -1,33 +1,36 @@
 # AYN Thor — Correctif Wi-Fi
 
-[English](docs/community/en.md) · [Français](docs/community/fr.md) · [Español](docs/community/es.md) · [Deutsch](docs/community/de.md) · [简体中文](docs/community/zh-CN.md) · [日本語](docs/community/ja.md) · [한국어](docs/community/ko.md) · [Русский](docs/community/ru.md)
+[English](docs/community/en.md) · [Français](docs/community/fr.md) · [Español](docs/community/es.md) · [Deutsch](docs/community/de.md) · [简体中文](docs/community/zh-CN.md) · [日本語](docs/community/ja.md) · [한국어](docs/community/ko.md) · [Русский](docs/community/ru.md) · [English README](README.md)
 
-**Qualification privée sur console : PASS — aucun installateur public disponible.**
+**Prérelease publique v1.0.0-rc.3 | Correction permanente | Windows x64**
 
-Projet indépendant visant un correctif reproductible et réversible. Une seule AYN Thor, `Thor_V1.0.0.377_20260206_165408_user` (kalama, Android 13 / API 33, slot a), est qualifiée.
+Projet indépendant corrigeant un blocage intermittent du scanner Wi-Fi Android. Après installation, le module Magisk fonctionne au démarrage sans PC.
 
-| Édition | Preuves privées | Disponibilité communautaire |
-|---|---|---|
-| Manual RC1 | Activation réutilisable après démarrage, fonctionnement et retour stock après redémarrage validés | Précontrôle en lecture seule et vérificateur hors ligne uniquement |
-| Permanent V4.3 RC1 | Magisk 31.1 ; 3 démarrages corrigés, 6 contrôles de santé, récurrence, protection simulée, désactivation, désinstallation et réinstallation validés | Module privé, aucun installateur public |
+## Téléchargement
+- [Release v1.0.0-rc.3](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/tag/v1.0.0-rc.3) — EXE, ZIP du logiciel, module, empreintes et mentions tierces.
+- [Exécutable Windows](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/download/v1.0.0-rc.3/AYN_Thor_WiFi_Fix_v1.0.0-rc.3.exe)
+- [Thor_V43.zip](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/download/v1.0.0-rc.3/Thor_V43.zip) — module exact obligatoire ; ne pas extraire ni reconditionner.
+- [Guide d'installation et de restauration en français](docs/community/fr.md)
 
-Commence par le [guide communautaire](docs/community/fr.md). Les guides en huit langues sont des aperçus documentaires, pas des autorisations d'installation.
+Le ZIP du logiciel ne contient pas le module séparé. L'EXE n'est pas signé. Consulte les [notes de release](docs/RELEASE_NOTES_RC3.md).
 
-## Outils disponibles
-- [Précontrôle et extraction stock en lecture seule](tools/manual_preflight.py)
-- [Vérification hors ligne du bundle exact](tools/manual_verify_bundle.py)
+## Compatibilité et fonctions
+Une seule console qualifiée : `Thor_V1.0.0.377_20260206_165408_user`, kalama, Android 13/API 33, slot a, Magisk 31.1 déjà installé, root ADB autorisé, état de démarrage déverrouillé (orange), SELinux Permissive, aucun autre module/script global Magisk. Ne modifie pas la sécurité pour contourner un refus.
+- Contrôles ADB, USB, firmware et archive avec guide contextuel.
+- Correction permanente et restauration du Wi-Fi d'origine.
+- Stabilisation bornée à 120 secondes et contrôle final en lecture seule.
+- Journaux portables sous `logs/session-*/` à côté de l'EXE.
+- Interface en huit langues ; aide et nouveaux messages FR/EN avec repli anglais.
 
-## Documentation technique
-- [Critères de distribution communautaire](docs/COMMUNITY_RELEASE.md)
-- [Passation](docs/HANDOFF.md)
-- [Preuves](docs/TEST_RESULTS.md)
-- [Matrice de compatibilité](compatibility/firmware-matrix.json)
-- [Historique Manual Edition](docs/MANUAL_EDITION.fr.md)
-- [Historique Permanent Edition](docs/PERMANENT_EDITION.md)
-- [Récupération](docs/RECOVERY_GATE.md)
-- [Rapport upstream en préparation](docs/UPSTREAM_REPORT.md)
+Installation et persistance RC2 confirmées dans les journaux ; stabilisation RC3 validée par retour du propriétaire (journal RC3 non fourni). 31 tests Go, vet, simulations JS et compilation Windows réussis. Autres appareils/firmwares, récupération après panne réelle, stabilité prolongée et autonomie non qualifiés. Ne combine pas Manual et Permanent.
 
-## Sécurité
-Ne combine pas les éditions. Firmware inconnu ou OTA non qualifiée : arrêt. L'essai Magisk privé a nécessité une écriture de partition de démarrage strictement autorisée sur la console du propriétaire ; V4.3 n'écrit pas dans les partitions de démarrage. Le retour stock Wi-Fi ne restaure ni le root ni les partitions de démarrage. Récupération après panne réelle, restauration physique d'init_boot, résistance aux coupures, stabilité prolongée et autres consoles non qualifiées. Ne flashe pas d'image partagée et ne redistribue pas d'artefacts propriétaires. Aucune distribution publique autorisée.
+## Documentation
+- [Statut V1](docs/V1_RELEASE.md) · [Matrice de compatibilité](compatibility/firmware-matrix.json) · [Sources Windows](windows/)
+- [Preuves historiques](docs/TEST_RESULTS.md) · [Permanent Edition](docs/PERMANENT_EDITION.md) · [Manual Edition](docs/MANUAL_EDITION.fr.md) · [Limites de récupération](docs/RECOVERY_GATE.md)
+- [Historique de publication](docs/COMMUNITY_RELEASE.md) · [Passation](docs/HANDOFF.md) · [Rapport upstream](docs/UPSTREAM_REPORT.md)
+- [Assistance / issues](https://github.com/Proginji2000/ayn-thor-wifi-fix/issues) : anonymise les journaux ; ne joins ni identifiants de console, ni firmware, ni images de démarrage.
 
-Référence : [JoelMomo/AYN-Thor-WiFi-Recovery](https://github.com/JoelMomo/AYN-Thor-WiFi-Recovery). Aucun lien officiel avec ce projet.
+## Licences
+[MIT](LICENSE) couvre uniquement le code et la documentation propres au projet. Les [mentions tierces](docs/THOR_V43_THIRD_PARTY_NOTICES.md) concernent le module dérivé du firmware ; les droits tiers ne sont pas entièrement établis. Apache-2.0 s'applique uniquement aux composants couverts. Voir [périmètre des licences](docs/LICENSE_SCOPE.md). La publication ne constitue pas une validation juridique.
+
+Référence : [JoelMomo/AYN-Thor-WiFi-Recovery](https://github.com/JoelMomo/AYN-Thor-WiFi-Recovery). Projet non officiel AYN.
