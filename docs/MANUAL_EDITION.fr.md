@@ -1,6 +1,6 @@
 # Manual Edition — guide expérimental (préversion documentaire)
 
-**Current status (2026-11-28):** historical evidence below is retained. V4.3 RC1 owner lifecycle is qualified; public installer and independent recovery remain unqualified. See [community release gates](COMMUNITY_RELEASE.md) and [community guides](community/en.md).
+**Statut actuel (28/11/2026) :** ce document décrit l'ancienne édition Manual, non distribuée comme installateur complet. La prérelease publique RC3 de l'édition Permanent et son module V4.3 sont disponibles ; voir le [guide actuel](community/fr.md) et le [statut V1](V1_RELEASE.md). Les preuves historiques ci-dessous sont conservées. Ne combine pas les éditions.
 
 **Disponibilité : précontrôle et extraction locale uniquement. Le parcours d'activation complet n'est pas encore publiable comme installateur utilisable.**
 
