@@ -871,8 +871,8 @@
         "js_mock_fixture_pass": true,
         "windows_cross_compile_pass": true,
         "archive_crc_pass": true,
-        "browser_render_status": "blocked_local_administrator_restriction",
-        "windows_native_runtime_tested": false,
+        "browser_render_status": "owner_screenshot_pass",
+        "windows_native_runtime_tested": true,
         "device_end_to_end_tested": false,
         "requires_existing_authorized_root": true,
         "requires_local_qualified_triplet": true,
@@ -880,7 +880,12 @@
         "automatic_reconstruction": false,
         "permanent_install_supported": false,
         "permanent_diagnostic_supported": true,
-        "public_distribution_approved": false
+        "public_distribution_approved": false,
+        "owner_windows_installed_diagnostic_observed_pass": true,
+        "owner_reported_permanent_detected": true,
+        "already_corrected_action_disabled_observed": true,
+        "owner_log_independently_reviewed": false,
+        "ui_state_text_inconsistency": true
       }
     }
   }
