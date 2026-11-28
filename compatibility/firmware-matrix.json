@@ -709,13 +709,13 @@
       "owner_v43_reactivation_early_mount_end_uptime_seconds": 3.61
     },
     "manual_rc4": {
-      "status": "owner_usb_pass_integrated_protected_bench_linux_pass",
+      "status": "owner_integrated_protected_lifecycle_pass_live_clean_install_unqualified",
       "native_no_magisk": {
         "status": "blocked",
         "vendor_execution_contract_required": true
       },
       "adb_assisted_existing_authorized_root": {
-        "status": "owner_storage_cycle_pass_clean_install_unqualified",
+        "status": "owner_integrated_isolated_lifecycle_pass_clean_install_unqualified",
         "replaces_native_objective": false,
         "offline_fault_qualification_required": true,
         "physical_qualification_required": true
@@ -796,7 +796,7 @@
         "path_parser_negative_pass": 3,
         "creation_shell_syntax_pass": true,
         "android_usb_tested": true,
-        "root_import_qualified": false,
+        "root_import_qualified": true,
         "live_install_qualified": false,
         "deployment_allowed": false,
         "owner_attempted": true,
@@ -820,10 +820,27 @@
         "local_cases_pass": 9,
         "mixed_binary_fixture_pass": true,
         "mixed_binary_fixture_bytes": 22114809,
-        "complete_real_tuple_tested": false,
-        "android_tested": false,
-        "protected_import_qualified": false,
-        "isolated_lifecycle_android_qualified": false,
+        "complete_real_tuple_tested": true,
+        "android_tested": true,
+        "protected_import_qualified": true,
+        "isolated_lifecycle_android_qualified": true,
+        "live_install_qualified": false,
+        "deployment_allowed": false,
+        "independent_install_pass": true,
+        "independent_uninstall_pass": true,
+        "independent_restore_pass": true,
+        "files_imported": 5,
+        "v43_and_legacy_unchanged_pass": true,
+        "local_selftest_rerun_cases_pass": 10,
+        "local_selftest_rerun_pass": true
+      },
+      "operational_installer": {
+        "status": "design_pending_implementation",
+        "default_plan_read_only": true,
+        "requires_existing_authorized_root": true,
+        "requires_clean_input_provenance": true,
+        "requires_stock_and_exclusion_gate": true,
+        "requires_independent_postconditions": true,
         "live_install_qualified": false,
         "deployment_allowed": false
       }
