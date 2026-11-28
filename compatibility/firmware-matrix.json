@@ -709,7 +709,7 @@
       "owner_v43_reactivation_early_mount_end_uptime_seconds": 3.61
     },
     "manual_rc4": {
-      "status": "owner_usb_roundtrip_pass_protected_import_unqualified",
+      "status": "owner_usb_pass_integrated_protected_bench_linux_pass",
       "native_no_magisk": {
         "status": "blocked",
         "vendor_execution_contract_required": true
@@ -813,6 +813,19 @@
         "files_transferred": 5,
         "files_roundtrip_verified": 5,
         "v43_and_legacy_unchanged_pass": true
+      },
+      "integrated_bench": {
+        "script_sha256": "35cf8be164869f2ecdeea5ebe906ce5954c9bf608c072875d6fbf59829d8f49c",
+        "python_compile_pass": true,
+        "local_cases_pass": 9,
+        "mixed_binary_fixture_pass": true,
+        "mixed_binary_fixture_bytes": 22114809,
+        "complete_real_tuple_tested": false,
+        "android_tested": false,
+        "protected_import_qualified": false,
+        "isolated_lifecycle_android_qualified": false,
+        "live_install_qualified": false,
+        "deployment_allowed": false
       }
     }
   }
