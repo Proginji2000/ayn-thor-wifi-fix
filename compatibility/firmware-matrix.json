@@ -861,12 +861,12 @@
         "public_distribution_approved": false
       },
       "graphical_product": {
-        "status": "private_permanent_acceptance_pilot_built",
-        "version": "0.3",
-        "executable_sha256": "f0c7a6998b07b3755bba23acaec9b03ef36ca15dcd35d4f7ed992e27b70ed2c0",
-        "private_archive_sha256": "7ed48ff253b610e45c794f39f883535c6740e524ccf365db3a7f2da163b61d6b",
+        "status": "owner_0_3_gui_lifecycle_reported_pass_0_4_ux_update_built",
+        "version": "0.4",
+        "executable_sha256": "86f82e2ee9f1798e6cf6c68b8e6c438c07be75fafb6db7b7c8e3d3589c8fa457",
+        "private_archive_sha256": "c69450f3ff6b8226306c4db3057493c0032497e81ab61ba40ef2602362d816ec",
         "locale_drafts": 8,
-        "linux_go_tests_pass": 16,
+        "linux_go_tests_pass": 21,
         "go_vet_pass": true,
         "js_mock_fixture_pass": true,
         "windows_cross_compile_pass": true,
@@ -890,7 +890,16 @@
         "permanent_removal_supported": true,
         "requires_local_exact_module_zip": true,
         "permanent_install_physical_tested": false,
-        "permanent_removal_physical_tested": false
+        "permanent_removal_physical_tested": false,
+        "owner_0_3_gui_lifecycle_reported_pass": true,
+        "owner_0_3_screenshot_observed_final_permanent_pass": true,
+        "owner_0_3_raw_logs_reviewed": false,
+        "owner_0_3_network_use_independently_verified": false,
+        "live_event_log_implemented": true,
+        "automatic_reboot_monitor_implemented": true,
+        "settle_seconds": 120,
+        "reboot_timeout_seconds": 600,
+        "permanent_engine_and_five_shell_files_unchanged": true
       }
     }
   }
