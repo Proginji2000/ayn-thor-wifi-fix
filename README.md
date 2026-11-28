@@ -2,7 +2,11 @@
 
 [English](docs/community/en.md) · [Français](docs/community/fr.md) · [Español](docs/community/es.md) · [Deutsch](docs/community/de.md) · [简体中文](docs/community/zh-CN.md) · [日本語](docs/community/ja.md) · [한국어](docs/community/ko.md) · [Русский](docs/community/ru.md)
 
-**Private device qualification PASS — public installer not yet available.**
+**Owner acceptance: PASS for the v0.4 permanent Windows installer on the exact reference device. V1 release preparation: PARTIAL; public standalone installation remains unavailable.**
+
+On 2026-11-28 the owner reported Wi-Fi restored and automatic post-boot verification completed after the 120-second stabilization countdown. This is owner-reported physical evidence, not an independently captured raw log. The exact private module archive SHA-256 is `166542683ca4814ac547d7315bdb31af2880556846b58c6d1fe0e372b53b4f35`.
+
+See [V1 release preparation and installation prerequisites](docs/V1_RELEASE.md). The V1 candidate adds contextual setup guidance and a visible technical log location; Windows/Thor UI acceptance and public bundle generation remain pending. No public release assets have been published.
 
 An independent project for a reproducible, reversible Wi-Fi correction. Only one AYN Thor, `Thor_V1.0.0.377_20260206_165408_user` (kalama, Android 13 / API 33, slot a), has been qualified.
 
