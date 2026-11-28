@@ -1,6 +1,6 @@
 # Manual Edition — experimental guide (documentation preview)
 
-**Current status (2026-11-28):** historical evidence below is retained. V4.3 RC1 owner lifecycle is qualified; public installer and independent recovery remain unqualified. See [community release gates](COMMUNITY_RELEASE.md) and [community guides](community/en.md).
+**Current status (2026-11-28):** This is the historical Manual Edition; no complete Manual installer is published. The [public Permanent RC3 prerelease](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/tag/v1.0.0-rc.3) includes the Windows installer and V4.3 module. Owner reference acceptance passed; independent recovery and full vendor rights remain unverified. See [current V1 status](V1_RELEASE.md) and [user guide](community/en.md). Historical evidence and decisions below are retained; do not combine editions.
 
 **Availability: read-only preflight and local stock extraction only. The complete activation workflow is not yet available as a working installer.**
 
