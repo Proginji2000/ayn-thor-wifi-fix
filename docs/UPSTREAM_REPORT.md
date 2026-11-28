@@ -1,5 +1,7 @@
 # Draft upstream report — not submitted
 
+> **2026-11-28 update:** Historical draft, not submitted. The early PCI power workaround did not establish prevention; the subsequent parser correction and Permanent RC3 reference-device lifecycle are documented in [V1_RELEASE.md](V1_RELEASE.md). This draft is not the current user guide.
+
 Subject: AYN Thor .377: scan lockup recovered by keeping Qualcomm PCI runtime PM active before framework restart
 
 Thanks for your recovery work. On one Thor running Android 13 and Thor_V1.0.0.377_20260206_165408_user, v0.3.0 reported probable lockup and recovery did not restore scans (scanner still stuck after 93.5 s). Kernel kiwi_v2 scans nevertheless found 14–19 BSS with COMPLETED status; Android returned zero.
