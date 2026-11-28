@@ -421,6 +421,34 @@
           "health_checks_pass": 6,
           "prior_top_level_fields": "Historical/general release gates; not a denial of the bounded owner activation evidence."
         }
+      },
+      "public_rc3_release": {
+        "status": "published_prerelease_reference_device_accepted",
+        "tag": "v1.0.0-rc.3",
+        "release_url": "https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/tag/v1.0.0-rc.3",
+        "tested_devices": 1,
+        "slot": "a",
+        "magisk": "31.1",
+        "windows_arch": "amd64",
+        "requires_existing_authorized_root": true,
+        "reference_verifiedbootstate": "orange",
+        "reference_selinux": "Permissive",
+        "other_magisk_modules_supported": false,
+        "rc2_installation_and_persistence_logs_pass": true,
+        "rc3_stabilization_owner_reported_pass": true,
+        "rc3_raw_log_supplied": false,
+        "go_tests_pass": 31,
+        "settle_seconds": 120,
+        "exe_sha256": "50a5149544962fe3b571671826f4ddf9f200f6b7e5c07c911aa46e61dd87c0c7",
+        "qualified_distribution_zip_sha256": "76e8699b9504bd469c9dd49221f3a96f6018cc1d5a97f97c933b202fdf289204",
+        "module_zip_sha256": "166542683ca4814ac547d7315bdb31af2880556846b58c6d1fe0e372b53b4f35",
+        "module_release_asset_published": true,
+        "third_party_rights_verified": false,
+        "independent_recovery_qualified": false,
+        "other_devices_qualified": false,
+        "local_generation_general_qualified": false,
+        "evidence": "docs/V1_RELEASE.md",
+        "historical_fields_note": "Earlier qualification and authorization fields remain scoped to historical candidates; no activation policy expanded."
       }
     }
   ],
