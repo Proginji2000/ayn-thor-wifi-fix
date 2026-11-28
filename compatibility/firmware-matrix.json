@@ -709,7 +709,7 @@
       "owner_v43_reactivation_early_mount_end_uptime_seconds": 3.61
     },
     "manual_rc4": {
-      "status": "owner_storage_pass_pc_staging_synthetic_pass_clean_install_unqualified",
+      "status": "owner_pc_staging_pass_usb_bench_prepared",
       "native_no_magisk": {
         "status": "blocked",
         "vendor_execution_contract_required": true
@@ -776,12 +776,28 @@
         "synthetic_cases_pass": 14,
         "abrupt_process_exit_cases_pass": 3,
         "invalid_real_mixed_tuple_rejected": true,
-        "real_payload_tested": false,
-        "separate_process_real_verification_pass": false,
+        "real_payload_tested": true,
+        "separate_process_real_verification_pass": true,
         "android_transfer_qualified": false,
         "automatic_recovery": false,
         "power_loss_qualified": false,
         "device_access": false,
+        "deployment_allowed": false,
+        "owner_synthetic_cases_pass": 14,
+        "owner_real_pc_staging_pass": true
+      },
+      "usb_staging": {
+        "script_sha256": "56dae2e8c5f0a5888cf21fe53ce800e54393b3e7d85102b7563256431f640361",
+        "python_compile_pass": true,
+        "dependency_hashes_pass": 4,
+        "local_verifier_positive_pass": 1,
+        "local_verifier_negative_pass": 4,
+        "path_parser_positive_pass": 1,
+        "path_parser_negative_pass": 3,
+        "creation_shell_syntax_pass": true,
+        "android_usb_tested": false,
+        "root_import_qualified": false,
+        "live_install_qualified": false,
         "deployment_allowed": false
       }
     }
