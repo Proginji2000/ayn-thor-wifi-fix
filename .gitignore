@@ -6,3 +6,11 @@ thor-stock-private/
 *.dex
 *.img
 __pycache__/
+
+# Local release and diagnostic artifacts
+logs/
+Thor-WiFi-Fix-logs-*/
+Thor_V43.zip
+AYN_Thor_WiFi_Fix*.zip
+AYN_Thor_WiFi_Fix*.exe
+*.7z
