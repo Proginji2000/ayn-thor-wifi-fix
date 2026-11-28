@@ -709,7 +709,7 @@
       "owner_v43_reactivation_early_mount_end_uptime_seconds": 3.61
     },
     "manual_rc4": {
-      "status": "owner_pc_staging_pass_usb_bench_prepared",
+      "status": "owner_usb_roundtrip_pass_protected_import_unqualified",
       "native_no_magisk": {
         "status": "blocked",
         "vendor_execution_contract_required": true
@@ -767,7 +767,7 @@
         "legacy_restored_pass": true,
         "stock_final_pass": true,
         "recovery_qualified": false,
-        "owner_v43_restoration_observed": false,
+        "owner_v43_restoration_observed": true,
         "independent_postcondition_session_qualified": false
       },
       "pc_staging": {
@@ -778,7 +778,7 @@
         "invalid_real_mixed_tuple_rejected": true,
         "real_payload_tested": true,
         "separate_process_real_verification_pass": true,
-        "android_transfer_qualified": false,
+        "android_transfer_qualified": true,
         "automatic_recovery": false,
         "power_loss_qualified": false,
         "device_access": false,
@@ -795,17 +795,24 @@
         "path_parser_positive_pass": 1,
         "path_parser_negative_pass": 3,
         "creation_shell_syntax_pass": true,
-        "android_usb_tested": false,
+        "android_usb_tested": true,
         "root_import_qualified": false,
         "live_install_qualified": false,
         "deployment_allowed": false,
         "owner_attempted": true,
-        "owner_attempt_status": "blocked_before_transfer",
-        "preflight_before_rc": 1,
-        "preflight_stop_reason": "LEGACY_LOCK",
-        "usb_transfer_pass": false,
+        "owner_attempt_status": "pass",
+        "preflight_before_rc": 0,
+        "preflight_stop_reason": null,
+        "usb_transfer_pass": true,
         "owner_reported_v43_disabled": true,
-        "exact_lock_identity_confirmed": false
+        "exact_lock_identity_confirmed": false,
+        "historical_preflight_stop_reason": "LEGACY_LOCK",
+        "preflight_after_rc": 0,
+        "remote_tree_pass": true,
+        "roundtrip_pass": true,
+        "files_transferred": 5,
+        "files_roundtrip_verified": 5,
+        "v43_and_legacy_unchanged_pass": true
       }
     }
   }
