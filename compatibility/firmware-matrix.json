@@ -798,7 +798,12 @@
         "android_usb_tested": false,
         "root_import_qualified": false,
         "live_install_qualified": false,
-        "deployment_allowed": false
+        "deployment_allowed": false,
+        "owner_attempted": true,
+        "owner_attempt_status": "blocked_before_transfer",
+        "preflight_before_rc": 1,
+        "preflight_stop_reason": null,
+        "usb_transfer_pass": false
       }
     }
   }
