@@ -1,36 +1,24 @@
-# AYN Thor Wi-Fi 修复 — 社区指南
+# AYN Thor Wi-Fi Fix — 用户指南
 
 [English](en.md) · [Français](fr.md) · [Español](es.md) · [Deutsch](de.md) · [简体中文](zh-CN.md) · [日本語](ja.md) · [한국어](ko.md) · [Русский](ru.md)
 
-**预览文档，尚无公开安装程序。** Manual Edition RC1 和 Permanent Edition V4.3 RC1 仅在一台设备上进行了私下测试，尚未批准公开分发。
+**公开预发布版 v1.0.0-rc.3，仅在一台参考设备上验证。** [下载](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/tag/v1.0.0-rc.3)。
 
-## 兼容性
-仅测试了 `Thor_V1.0.0.377_20260206_165408_user`、kalama、Android 13（API 33）、a 槽位。其他固件、槽位、硬件变体及 OTA 更新均未通过验证。版本或完整性检查不一致时请停止。
+## 前提条件
+备份数据并确保有独立恢复方案。仅测试了 `Thor_V1.0.0.377_20260206_165408_user`、kalama、Android 13/API 33、a 槽位、Windows x64、已安装 Magisk 31.1 且授权 ADB root、解锁启动状态（orange）、SELinux Permissive，无其他 Magisk 模块或全局脚本。其他设备、固件、槽位及 OTA 未验证。不得修改安全设置来绕过检查失败。初始 root、刷写及真实启动故障恢复不在本指南范围内。
 
-## 选择版本
-- Manual Edition：私有可重复使用的启动器，每次完整启动后手动启用。启用时会重启 Android 框架并关闭应用。完整重启可恢复原厂 Wi-Fi 组件。完整卸载及加固版 RC2 安装尚未验证。
-- Permanent Edition：在测试设备上使用 Magisk 31.1 的私有 V4.3 RC1 模块。在 Zygote 启动前自动启用并进行两次健康检查。已通过三次修复状态启动、六次健康检查、重复启用、模拟未确认启动保护、停用、卸载和重新安装测试。切勿同时使用两个版本。
+## 安装与验证
+1. 下载 EXE 和未经修改的 `Thor_V43.zip`，查阅声明及校验值。运行前解压应用程序 ZIP。
+2. 下载官方 [Android Platform-Tools](https://developer.android.com/tools/releases/platform-tools)，解压到 Downloads 或配置 PATH。如有需要，安装适当的 [USB 驱动](https://developer.android.com/studio/run/oem-usb)。
+3. 启用 [USB 调试](https://developer.android.com/studio/debug/dev-options)，用数据线连接一台设备，授权可信 PC 和已安装的 [Magisk](https://github.com/topjohnwu/Magisk/releases) root 请求。
+4. 将 Thor_V43.zip 放入 Downloads 或在高级选项中指定路径，不要解压或重新打包。于可写目录运行 EXE 并检查设备，失败时停止。
+5. 确认原厂 Wi-Fi 状态后选择修复并确认。仅在提示时正常重启，保持程序开启直到自动验证结束。
+6. 修复已生效时无需重新安装。出现稳定等待时，等待 120 秒及最终检查。安装后模块无需 PC 即可运行。
 
-## 当前可用功能
-在完全启动且 Wi-Fi 组件为原厂状态的设备上安装 Python 3 和官方 [Android Platform-Tools](https://developer.android.com/tools/releases/platform-tools)。启用 USB 调试，仅连接一台 USB 设备并授权连接。在仓库根目录执行：
-```bash
-python3 tools/manual_preflight.py
-python3 tools/manual_preflight.py --extract-stock thor-stock-private
-```
+## 恢复与支持
+使用程序提供的 Wi-Fi 恢复功能，确认并遵循提示。不会恢复 root 或启动分区。不要混用 Manual 与 Permanent，不要手动删除 `pending`。操作失败时停止。仅分享 EXE 旁 `logs/session-*/` 中脱敏的日志，删除设备标识、启动 ID、SSID、BSSID、地址和个人数据。不要在 Issue 上传固件或启动镜像。真实启动故障恢复、长期稳定性及电池影响未验证。
 
-Windows 如有需要可使用 `py -3` 代替 `python3`。ADB 不在默认路径时使用 `--adb /path/to/adb`（从 WSL 使用 Windows ADB 时为 adb.exe）。第二条命令创建新的本地私有目录。工具只读取设备，不获取 root 权限、不刷写、不安装、不重启。修复生效时不要进行原厂状态检查。请私下保存提取的文件。
+## 分发
+EXE 未签名。模块已作为发布附件提供，但第三方许可尚未完全确认。MIT 仅覆盖项目自身代码及文档。通用本地模块生成尚未验证。请查阅第三方声明。
 
-如已拥有本地构建的候选文件，可离线验证：
-```bash
-python3 tools/manual_verify_bundle.py path-to-candidate
-```
-
-PASS 仅表示哈希值完全匹配，不代表安装许可。公开构建工具及完整安装流程尚不可用。
-
-## 安全与恢复
-任何后续安装前备份数据。永久版需要已独立验证的 root 和恢复环境；不要使用他人分享的已修补启动镜像，不要根据本预览解锁或刷写。不要更改槽位或 AVB。固件未知、哈希不符、启动未确认或出现错误时请停止。不要手动删除 `pending`。在已测试的私有安装中，可在 Magisk 中停用或删除模块，然后正常重启；此操作仅恢复原厂 Wi-Fi 组件，不恢复启动分区或 root 状态。手动版请重启且不运行 Enable。真实启动故障恢复、断电耐久性、init_boot 实际恢复和长期稳定性尚未验证。未验证其他设备。
-
-## 支持
-报告版本、固件、失败阶段和脱敏诊断标记。移除序列号、启动 ID、SSID、BSSID、地址及个人数据。不要上传固件、JAR/ODEX/VDEX 文件或启动镜像。支持开放后使用仓库问题追踪系统。本项目独立开发，并非 AYN 官方发布。
-
-[Compatibility matrix](../../compatibility/firmware-matrix.json) · [Release gates](../COMMUNITY_RELEASE.md)
+[Compatibility matrix](../../compatibility/firmware-matrix.json) · [Release status](../V1_RELEASE.md) · [Third-party notices](../THOR_V43_THIRD_PARTY_NOTICES.md) · [Manual Edition history](../MANUAL_EDITION.md)
