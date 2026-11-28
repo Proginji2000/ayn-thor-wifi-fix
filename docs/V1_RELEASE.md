@@ -16,9 +16,12 @@ Owner v0.4 acceptance: PASS (reported). V1 candidate: local automated tests PASS
 5. Run diagnostics. Stop on incompatibility. After confirmed installation/removal preparation, reboot normally, leave the installer running and allow automatic post-boot verification. Restore Wi-Fi means removing the fix, not undoing root or restoring partitions.
 
 ## Logs
-Technical logs reside in `%USERPROFILE%/Thor-WiFi-Fix-logs-*/session-*/`. Review/redact device IDs, network data and paths before sharing; no raw logs in Git.
+Technical logs reside in `logs/session-*/` beside the executable in RC2 (RC1 used the user profile). Review/redact device IDs, network data and paths before sharing; no raw logs in Git.
 
 ## Release gates
 - Test V1 contextual help, failure states and log path on Windows with the reference Thor; no repeat installation is needed for UI-only checks if core source remains identical.
 - Publish source and checksummed unsigned Windows executable only after review. Do not publish Thor_V43.zip or derived firmware binaries without permission. Provide qualified local generator before claiming standalone availability.
 - Preserve historical evidence; retain unqualified battery, extended use, independent device, recovery and translation limitations. New help is French/English with English fallback for other UI locales.
+
+## RC2 — 2026-11-28
+RC1 physical UI evidence: four prerequisite checks, disconnected diagnosis, guide and displayed log path passed. The supplied diagnostic output reports MANUAL=ABSENT, RETIRED=VERIFIED and CLEAN_STOCK_PASS. The clean stock gate requires the permanent module absent and original hashes/mounts; this is inconsistent with an assumption of an active module at that instant. Cause of the state transition is unknown. Do not claim a detection failure or reinstall automatically. RC2 locally built: portable logs beside the executable, no fallback, redirected directory rejection, result.txt summary, single guide numbering, explicit stock versus active message, corrected internal Installed flag. 26 top-level Go tests including five simulated diagnostic cases, go vet, JS fixtures and Windows amd64 cross-build passed. Windows test binary compiled but not executed. Android scripts and permanent.go identical to RC1. Physical RC2 verification pending. No proprietary module or raw logs committed; release remains unpublished.
