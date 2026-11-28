@@ -1,0 +1,20 @@
+AYN Thor Wi-Fi Fix — v1.0.0-rc.3 (candidat de recette)
+
+RC2 qualifiée sur la console de référence : installation, vérification automatique et persistance après second redémarrage sans logiciel Windows. RC3 ajoute une vérification en lecture seule du marqueur pending du démarrage courant, avec attente bornée de 120 s et un seul contrôle final. Aucun changement du module Android ni des scripts de mutation. Les nouveaux messages sont FR/EN, avec repli anglais.
+
+PRE-REQUIS
+- Windows x64 ; Android SDK Platform-Tools : https://developer.android.com/tools/releases/platform-tools
+- Extraire platform-tools dans Téléchargements ; pilote USB adapté si nécessaire : https://developer.android.com/studio/run/oem-usb
+- Câble de données, débogage USB activé, autorisation RSA du PC : https://developer.android.com/studio/debug/dev-options
+- Firmware exact Thor_V1.0.0.377_20260206_165408_user, slot a, Magisk 31.1 déjà installé et root ADB autorisé ; état de sécurité de référence : bootloader déverrouillé (orange), SELinux Permissive ; aucun autre module/script global Magisk. Ne changez pas les paramètres de sécurité pour contourner un refus. https://github.com/topjohnwu/Magisk/releases
+- Archive locale exacte Thor_V43.zip dans Téléchargements ou chemin dans les options avancées. SHA256 : 166542683ca4814ac547d7315bdb31af2880556846b58c6d1fe0e372b53b4f35. Archive non incluse, pas de redistribution du firmware.
+
+RECETTE UI
+Fermer v0.4 via Quitter. Lancer le nouvel exécutable sans console branchée, vérifier que le guide s'ouvre après diagnostic. Connecter la console et relancer uniquement le diagnostic. Vérifier le chemin des journaux dans le dossier du logiciel et l’état réel affiché. Sur la Thor de référence déjà corrigée, un diagnostic doit confirmer le module actif. Après un redémarrage normal, si pending est encore présent et valide, le compteur se déclenche, puis le contrôle final confirme le module ou bloque. Ne pas restaurer ni réinstaller pour tester l'interface.
+
+UTILISATION
+Après diagnostic compatible, suivre les actions proposées et confirmer. Après préparation confirmée, redémarrer normalement et garder l'application ouverte jusqu'à la vérification automatique. STOP en cas d'échec : ne pas contourner les contrôles ni relancer une mutation interrompue. Ne pas combiner Manual et Permanent. L'application ne roote pas la console, ne flashe pas les partitions et ne modifie pas AVB. La restauration concerne le Wi-Fi et non le root.
+
+JOURNAUX : logs/session-*/ à côté de l’exécutable, sans repli vers le profil utilisateur. result.txt résume chaque opération, même si la console n’est pas connectée. Extraire le ZIP avant de lancer. Le dossier doit être accessible en écriture. Les anciens journaux ne sont pas déplacés ni supprimés automatiquement. Windows, le navigateur et ADB peuvent gérer leurs propres données indépendamment. Vérifier les informations privées avant partage.
+
+LIMITES : un appareil qualifié, exécutable non signé, RC3 testée en simulation et compilée pour Windows ; recette physique du scénario de stabilisation validée selon le retour du propriétaire le 28/11/2026 (journal RC3 non fourni). Pas de qualification de récupération de panne réelle ni de génération locale autonome publique. Aucune diffusion publique autonome autorisée.

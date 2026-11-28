@@ -1,0 +1,91 @@
+package main
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"runtime"
+	"strings"
+)
+
+// Resolve the executable, never the current working directory or user profile.
+func localLogRoot() (string, error) {
+	exe, err := os.Executable()
+	if err != nil {
+		return "", err
+	}
+	exe, err = filepath.EvalSymlinks(exe)
+	if err != nil {
+		return "", err
+	}
+	return logRootFor(filepath.Dir(exe))
+}
+
+func realLogDir(path string) error {
+	st, err := os.Lstat(path)
+	if err != nil {
+		return err
+	}
+	if !st.IsDir() || st.Mode()&os.ModeSymlink != 0 {
+		return fmt.Errorf("not a real log directory: %s", path)
+	}
+	resolved, err := filepath.EvalSymlinks(path)
+	if err != nil {
+		return err
+	}
+	same := filepath.Clean(resolved) == filepath.Clean(path)
+	if runtime.GOOS == "windows" {
+		same = strings.EqualFold(filepath.Clean(resolved), filepath.Clean(path))
+	}
+	if !same {
+		return fmt.Errorf("redirected log directory: %s", path)
+	}
+	return nil
+}
+
+func logRootFor(dir string) (string, error) {
+	root := filepath.Join(dir, "logs")
+	if err := os.Mkdir(root, 0700); err != nil && !os.IsExist(err) {
+		return "", err
+	}
+	if err := realLogDir(root); err != nil {
+		return "", err
+	}
+	// Confirm the executable directory is writable before opening the UI.
+	probe, err := os.CreateTemp(root, ".write-test-")
+	if err != nil {
+		return "", err
+	}
+	if err := probe.Close(); err != nil {
+		_ = os.Remove(probe.Name())
+		return "", err
+	}
+	if err := os.Remove(probe.Name()); err != nil {
+		return "", err
+	}
+	return root, nil
+}
+
+func newLogSession(root string) (string, error) {
+	if err := realLogDir(root); err != nil {
+		return "", err
+	}
+	return os.MkdirTemp(root, "session-")
+}
+
+// No hardware identifiers or host paths are included in this summary.
+func saveResult(dir, action string, r result) error {
+	if err := realLogDir(dir); err != nil {
+		return err
+	}
+	f, err := os.OpenFile(filepath.Join(dir, "result.txt"), os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
+	if err != nil {
+		return err
+	}
+	_, err = fmt.Fprintf(f, "ACTION=%s\nSTATE=%s\nADB=%t\nUSB=%t\nCOMPATIBLE=%t\nARCHIVE_VERIFIED=%t\nPERMANENT_ACTIVE_VERIFIED=%t\n", action, r.State, r.ADB, r.USB, r.Compatible, r.Files, r.Installed)
+	closeErr := f.Close()
+	if err != nil {
+		return err
+	}
+	return closeErr
+}
