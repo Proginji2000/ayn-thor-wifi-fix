@@ -1,36 +1,24 @@
-# AYN Thor — Guide communautaire
+# AYN Thor Wi-Fi Fix — Guide utilisateur
 
 [English](en.md) · [Français](fr.md) · [Español](es.md) · [Deutsch](de.md) · [简体中文](zh-CN.md) · [日本語](ja.md) · [한국어](ko.md) · [Русский](ru.md)
 
-**Prépublication — aucun installateur public.** Manual Edition RC1 et Permanent Edition V4.3 RC1 ont été testées en privé sur une seule console. La distribution publique n'est pas autorisée.
+**Prérelease publique v1.0.0-rc.3 — testée sur une console de référence.** [Télécharger](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/tag/v1.0.0-rc.3).
 
-## Compatibilité
-Seul `Thor_V1.0.0.377_20260206_165408_user`, kalama, Android 13 (API 33), slot a, a été testé. Autres firmwares, slots, variantes matérielles et mises à jour OTA non qualifiés. Arrête si la version ou les contrôles d'intégrité diffèrent.
+## Avant de commencer
+Sauvegarde tes données et assure-toi de disposer d'une solution de récupération indépendante. Seuls le firmware `Thor_V1.0.0.377_20260206_165408_user`, kalama, Android 13/API 33, slot a, Windows x64, Magisk 31.1 déjà installé avec root ADB autorisé, démarrage déverrouillé (orange), SELinux Permissive et absence d'autres modules/scripts globaux Magisk ont été testés. Autres appareils, firmwares, slots et OTA non qualifiés. Ne modifie pas les paramètres de sécurité pour contourner un refus. Le root initial, le flash et la récupération après panne réelle sont hors périmètre.
 
-## Choisir une édition
-- Manual Edition : lanceur privé réutilisable, activation après chaque démarrage complet. L'activation redémarre le framework Android et ferme les applications. Un redémarrage complet restaure les composants Wi-Fi stock. Désinstallation complète et installation RC2 durcie non qualifiées.
-- Permanent Edition : module privé V4.3 RC1 pour Magisk 31.1 sur la console testée. Activation avant Zygote et deux contrôles de santé. Trois démarrages corrigés, six contrôles, récurrence, protection sur état d'échec simulé, désactivation, désinstallation et réinstallation réussis. Ne combine jamais les deux éditions.
+## Installation et vérification
+1. Télécharge l'EXE et `Thor_V43.zip` inchangé depuis la release. Consulte les mentions de licence et les empreintes. Le ZIP qualifié contient aussi l'exécutable Windows et sa documentation : extrais-le avant usage.
+2. Télécharge les [Android Platform-Tools officiels](https://developer.android.com/tools/releases/platform-tools). Extrais-les dans Téléchargements ou configure PATH. Installe un [pilote USB adapté](https://developer.android.com/studio/run/oem-usb) si nécessaire.
+3. Active le [débogage USB](https://developer.android.com/studio/debug/dev-options). Connecte une seule console avec un câble de données, autorise ton PC de confiance et accepte la demande root de [Magisk](https://github.com/topjohnwu/Magisk/releases) déjà installé.
+4. Place Thor_V43.zip dans Téléchargements ou sélectionne son chemin dans les options avancées. Ne l'extrais pas et ne le reconditionne pas. Lance l'EXE depuis un dossier accessible en écriture et clique sur Vérifier ma Thor. Arrête en cas d'échec et consulte le guide contextuel.
+5. Si le Wi-Fi d'origine est vérifié, sélectionne Corriger le Wi-Fi et confirme. Redémarre normalement uniquement à la demande du logiciel. Laisse-le ouvert jusqu'à la vérification automatique.
+6. Si le correctif est déjà actif, aucune installation n'est nécessaire. Pendant une stabilisation reconnue, attends le décompte de 120 secondes et le contrôle final. Le résultat attendu est « Wi-Fi déjà corrigé ». Après installation, le module permanent fonctionne sans PC.
 
-## Disponible actuellement
-Sur une console stock complètement démarrée, installe Python 3 et les [Android Platform-Tools officiels](https://developer.android.com/tools/releases/platform-tools). Active le débogage USB, connecte une seule console et autorise la connexion. À la racine du dépôt, exécute :
-```bash
-python3 tools/manual_preflight.py
-python3 tools/manual_preflight.py --extract-stock thor-stock-private
-```
+## Restauration et assistance
+Utilise Restaurer le Wi-Fi d'origine lorsque l'action est proposée, confirme et suis les indications de redémarrage/vérification. Cela restaure le Wi-Fi, pas le root ni les partitions de démarrage. Ne combine pas Manual et Permanent. Ne supprime jamais `pending` manuellement et ne relance pas automatiquement une modification en échec. En cas d'erreur, arrête et transmets les journaux anonymisés de `logs/session-*/`, à côté de l'EXE. Retire numéros de série, boot IDs, SSID, BSSID, adresses et données personnelles. Ne joins aucun binaire de firmware ni image de démarrage aux issues. Récupération après panne réelle, stabilité prolongée et autonomie non qualifiées.
 
-Sous Windows, utilise `py -3` si nécessaire à la place de `python3`. Indique `--adb /path/to/adb` pour un exécutable ADB non standard (adb.exe avec ADB Windows depuis WSL). La deuxième commande crée un nouveau dossier local privé. L'outil lit uniquement la console ; il ne root pas, ne flashe pas, n'installe rien et ne redémarre pas. Ne lance pas le contrôle stock sur un correctif actif. Garde les fichiers extraits privés.
+## Distribution
+L'EXE Windows n'est pas signé. Le module est disponible dans la release ; ses droits tiers ne sont pas intégralement établis. La licence MIT couvre le code et la documentation propres au projet, pas l'intégralité du contenu dérivé du firmware. Consulte les mentions tierces. La génération locale du module n'est pas qualifiée pour un usage général.
 
-Si tu disposes déjà d'un candidat construit localement, le vérificateur hors ligne est disponible :
-```bash
-python3 tools/manual_verify_bundle.py path-to-candidate
-```
-
-Un PASS confirme uniquement les empreintes exactes. Il n'autorise pas l'installation. Le constructeur public et la procédure d'installation complète ne sont pas encore disponibles.
-
-## Sécurité et récupération
-Sauvegarde tes données avant toute future installation. L'édition permanente nécessite un environnement root et une récupération déjà qualifiés indépendamment ; n'utilise pas d'image de démarrage patchée partagée, ne déverrouille ni ne flashe à partir de cet aperçu. Ne change pas de slot ni d'AVB. Arrête sur un firmware inconnu, une empreinte inattendue, un démarrage non confirmé ou une erreur. Ne supprime pas manuellement `pending`. Sur l'installation privée testée, désactive ou supprime le module dans Magisk, puis redémarre normalement : les composants Wi-Fi reviennent au stock, pas la partition de démarrage ni l'état root. Pour Manual, redémarre sans exécuter Enable. Récupération après panne réelle, résistance aux coupures, restauration physique d'init_boot et stabilité prolongée non qualifiées. Aucune autre console qualifiée.
-
-## Assistance
-Indique l'édition, le firmware, l'étape en échec et les marqueurs de diagnostic anonymisés. Retire numéros de série, identifiants de démarrage, SSID, BSSID, adresses et données personnelles. Ne publie pas les firmwares, fichiers JAR/ODEX/VDEX ou images de démarrage. Utilise les issues du dépôt lorsque l'assistance sera disponible. Projet indépendant, non officiel AYN.
-
-[Compatibility matrix](../../compatibility/firmware-matrix.json) · [Release gates](../COMMUNITY_RELEASE.md)
+[Compatibility matrix](../../compatibility/firmware-matrix.json) · [Release status](../V1_RELEASE.md) · [Third-party notices](../THOR_V43_THIRD_PARTY_NOTICES.md) · [Manual Edition history](../MANUAL_EDITION.md)
