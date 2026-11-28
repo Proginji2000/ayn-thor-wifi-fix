@@ -1,5 +1,7 @@
 # Community release engineering — 2026-11-28
 
+> **Current status — 2026-11-28:** The [RC3 public prerelease](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/tag/v1.0.0-rc.3) includes the Windows executable, the exact V4.3 module, checksums and attribution. RC2 installation/persistence and owner-reported RC3 stabilization passed on one reference console. Full vendor rights, independent recovery, other devices and general local generation remain unverified. See [current V1 release status](V1_RELEASE.md) and [user guide](community/en.md). The sections below retain historical decisions and evidence; they do not describe current release availability.
+
 **STATUS: PARTIAL. Owner use: GO on the exact tested configuration. Public installation: NO-GO.** Manual and Permanent have separate gates; missing full recovery media must not block offline Manual engineering.
 
 ## Baseline
