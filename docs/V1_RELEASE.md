@@ -1,4 +1,18 @@
-# V1 release preparation — 2026-11-28
+# V1 release status — 2026-11-28
+
+## Current status (authoritative)
+**Public prerelease v1.0.0-rc.3 available. Owner reference-device functional acceptance: PASS. Broader qualification and third-party rights: incomplete.**
+
+- [Download release](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/tag/v1.0.0-rc.3) — seven assets, including the separately required Thor_V43.zip, verified via GitHub API.
+- [Release notes and published checksums](RELEASE_NOTES_RC3.md) · [English guide](community/en.md) · [French guide](community/fr.md) · [License scope](LICENSE_SCOPE.md).
+- Exact reference firmware `Thor_V1.0.0.377_20260206_165408_user`, slot a, existing Magisk 31.1, authorized ADB root, unlocked boot state orange, SELinux Permissive, no other modules/global scripts. No other device qualified.
+- RC2 installation and persistence supported by supplied logs; RC3 stabilization accepted by owner, raw RC3 logs not supplied. Do not repeat the same physical tests without changed inputs.
+- Windows sources committed at 1e41915; EXE and module unchanged. GitHub asset metadata SHA-256 matches the qualified EXE and module. The qualified distribution ZIP has its own distinct digest listed in the release notes.
+- Module published by maintainer with Apache-2.0 text and third-party attribution. Exact vendor rights remain unverified. No claim of legal clearance. Independent-device qualification, real boot-failure recovery, battery/extended-use tests, public local generation and native translation review remain outstanding.
+- Do not bypass compatibility checks, combine editions, flash boot partitions or alter security settings. Keep logs private unless redacted.
+
+## Historical preparation and evidence
+The following records retain their original dates and gate decisions. Any former 'not published', 'NO-GO' or pending RC3 physical acceptance statements refer to the stage at which they were written, not the current publication status.
 
 ## Status
 Owner v0.4 acceptance: PASS (reported). V1 candidate: local automated tests PASS; physical UI acceptance pending. Public autonomous installation: NO-GO. One exact .377 reference device, slot a, Magisk 31.1 already installed. No partition writes by this installer. Do not combine Manual and Permanent editions.
