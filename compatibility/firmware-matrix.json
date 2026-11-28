@@ -709,7 +709,7 @@
       "owner_v43_reactivation_early_mount_end_uptime_seconds": 3.61
     },
     "manual_rc4": {
-      "status": "owner_integrated_protected_lifecycle_pass_live_clean_install_unqualified",
+      "status": "windows_private_pilot_built_linux_mock_pass_windows_runtime_unqualified",
       "native_no_magisk": {
         "status": "blocked",
         "vendor_execution_contract_required": true
@@ -835,14 +835,30 @@
         "local_selftest_rerun_pass": true
       },
       "operational_installer": {
-        "status": "design_pending_implementation",
+        "status": "private_windows_amd64_console_pilot_built",
         "default_plan_read_only": true,
         "requires_existing_authorized_root": true,
         "requires_clean_input_provenance": true,
         "requires_stock_and_exclusion_gate": true,
         "requires_independent_postconditions": true,
         "live_install_qualified": false,
-        "deployment_allowed": false
+        "deployment_allowed": false,
+        "version": "0.1",
+        "executable_sha256": "bd32da6c622c0500ca28c09fc6fe57fce06cff869238e7a2d0a873d5beae5b77",
+        "private_archive_sha256": "b436a0390256cde008a685b375a2e1310be02b9a85c914eeee0f628c2104bb8d",
+        "linux_tests_pass": 11,
+        "go_vet_pass": true,
+        "windows_amd64_cross_compile_pass": true,
+        "pe_header_verified": true,
+        "embedded_payload_hashes_pass": 2,
+        "archive_crc_pass": true,
+        "windows_native_runtime_tested": false,
+        "physical_clean_install_tested": false,
+        "physical_activation_via_exe_tested": false,
+        "automatic_recovery": false,
+        "permanent_install_supported": false,
+        "permanent_diagnostic_supported": true,
+        "public_distribution_approved": false
       }
     }
   }
