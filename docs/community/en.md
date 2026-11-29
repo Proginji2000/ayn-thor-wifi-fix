@@ -18,6 +18,9 @@ Back up your data and ensure an independent recovery path. Only firmware `Thor_V
 ## Restoration and support
 Use the application's restore action when offered, confirm and follow its reboot/verification prompts. This restores Wi-Fi, not root or boot partitions. Do not combine Manual and Permanent editions. Never clear `pending` manually or retry a failed mutation automatically. If verification fails, stop and report the redacted logs in `logs/session-*/` beside the EXE. Remove serials, boot IDs, SSIDs, BSSIDs, addresses and personal data. Do not attach firmware binaries or boot images to issues. Actual failed-boot recovery, prolonged stability and battery impact are unqualified.
 
+## AI-assisted help
+Share the repository with an AI assistant that can read GitHub, and ask it to follow [AI user support](../AI_USER_SUPPORT.md). It can guide you through checks and interpret redacted diagnostics; it must stop on any mismatch. No rooting, security changes or bypasses.
+
 ## Distribution
 The Windows EXE is unsigned. The module is available as a release asset; full third-party licensing remains unverified. MIT covers project-owned code and documentation, not the entire firmware-derived payload. See the third-party notices. Local bundle generation is not yet qualified for general use.
 
