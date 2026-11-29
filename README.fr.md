@@ -30,6 +30,9 @@ Installation et persistance RC2 confirmées dans les journaux ; stabilisation RC
 - [Historique de publication](docs/COMMUNITY_RELEASE.md) · [Passation](docs/HANDOFF.md) · [Rapport upstream](docs/UPSTREAM_REPORT.md)
 - [Assistance / issues](https://github.com/Proginji2000/ayn-thor-wifi-fix/issues) : anonymise les journaux ; ne joins ni identifiants de console, ni firmware, ni images de démarrage.
 
+### Assistance à l'installation par IA
+Tu peux transmettre le dépôt à ChatGPT, Claude ou un autre assistant capable de lire GitHub. Demande-lui de suivre le [guide d'assistance IA](docs/AI_USER_SUPPORT.md) étape par étape, sans contourner les contrôles ni modifier la sécurité de la console. Il doit s'arrêter sur toute incompatibilité.
+
 ## Contributions et assistance IA
 Le projet est maintenu et testé sur matériel réel par [Proginji2000](https://github.com/Proginji2000), avec l'assistance technique de ChatGPT (OpenAI) et Claude (Anthropic). Les [crédits et rôles détaillés](CONTRIBUTORS.md) distinguent les contributions établies et leurs limites. Le panneau Contributors de GitHub, fondé sur les commits, ne recense pas tous les outils utilisés.
 
