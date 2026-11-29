@@ -18,6 +18,9 @@ Sauvegarde tes données et assure-toi de disposer d'une solution de récupérati
 ## Restauration et assistance
 Utilise Restaurer le Wi-Fi d'origine lorsque l'action est proposée, confirme et suis les indications de redémarrage/vérification. Cela restaure le Wi-Fi, pas le root ni les partitions de démarrage. Ne combine pas Manual et Permanent. Ne supprime jamais `pending` manuellement et ne relance pas automatiquement une modification en échec. En cas d'erreur, arrête et transmets les journaux anonymisés de `logs/session-*/`, à côté de l'EXE. Retire numéros de série, boot IDs, SSID, BSSID, adresses et données personnelles. Ne joins aucun binaire de firmware ni image de démarrage aux issues. Récupération après panne réelle, stabilité prolongée et autonomie non qualifiées.
 
+## Assistance par IA
+Transmets le dépôt à un assistant capable de lire GitHub et demande-lui de suivre le [guide d'assistance IA](../AI_USER_SUPPORT.md). Il peut t'accompagner et interpréter les diagnostics anonymisés, mais doit s'arrêter sur toute incompatibilité. Aucun root initial, changement de sécurité ou contournement.
+
 ## Distribution
 L'EXE Windows n'est pas signé. Le module est disponible dans la release ; ses droits tiers ne sont pas intégralement établis. La licence MIT couvre le code et la documentation propres au projet, pas l'intégralité du contenu dérivé du firmware. Consulte les mentions tierces. La génération locale du module n'est pas qualifiée pour un usage général.
 
