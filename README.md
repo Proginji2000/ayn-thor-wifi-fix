@@ -30,6 +30,9 @@ RC2 installation and persistence verified in owner logs; RC3 stabilization accep
 - [Community release history](docs/COMMUNITY_RELEASE.md) · [Development handoff](docs/HANDOFF.md) · [Upstream report](docs/UPSTREAM_REPORT.md)
 - [Report an issue](https://github.com/Proginji2000/ayn-thor-wifi-fix/issues) — redact logs; do not upload device identifiers, firmware or boot images.
 
+## Contributors and AI assistance
+The project is maintained and physically tested by [Proginji2000](https://github.com/Proginji2000), with engineering assistance from ChatGPT (OpenAI) and Claude (Anthropic). See [contributors and development credits](CONTRIBUTORS.md) for their respective roles and the attribution limits. GitHub's commit-based Contributors panel does not capture all development assistance.
+
 ## License and attribution
 [MIT](LICENSE) covers project-owned code and documentation only. The released firmware-derived module has separate [third-party notices](docs/THOR_V43_THIRD_PARTY_NOTICES.md); full vendor licensing and redistribution rights remain unverified. Apache-2.0 applies only to components covered by that license. See [license scope](docs/LICENSE_SCOPE.md). Publication does not establish third-party rights.
 
