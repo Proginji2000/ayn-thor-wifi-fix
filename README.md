@@ -30,6 +30,9 @@ RC2 installation and persistence verified in owner logs; RC3 stabilization accep
 - [Community release history](docs/COMMUNITY_RELEASE.md) · [Development handoff](docs/HANDOFF.md) · [Upstream report](docs/UPSTREAM_REPORT.md)
 - [Report an issue](https://github.com/Proginji2000/ayn-thor-wifi-fix/issues) — redact logs; do not upload device identifiers, firmware or boot images.
 
+### AI-assisted installation support
+You can give this repository to ChatGPT, Claude or another assistant that can read GitHub. Ask it to follow the [AI user support guide](docs/AI_USER_SUPPORT.md) step by step. It can help interpret diagnostics, but must stop on a mismatch and must not bypass checks or alter device security.
+
 ## Contributors and AI assistance
 The project is maintained and physically tested by [Proginji2000](https://github.com/Proginji2000), with engineering assistance from ChatGPT (OpenAI) and Claude (Anthropic). See [contributors and development credits](CONTRIBUTORS.md) for their respective roles and the attribution limits. GitHub's commit-based Contributors panel does not capture all development assistance.
 
