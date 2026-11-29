@@ -2,6 +2,9 @@
 
 Goal: reproducible, maintainable, reversible correction of the stock Wi-Fi scanner defect, installed once and automatically active after boot. Keep stock PCI PM auto. Read docs/PERSISTENCE_PLAN.md, docs/TEST_RESULTS.md and compatibility/firmware-matrix.json first.
 
+## End-user support (read first)
+For installation, diagnosis or restoration requests from community users, follow [docs/AI_USER_SUPPORT.md](docs/AI_USER_SUPPORT.md) and the current user guide. These support instructions are separate from the developer workflow below. Do not rebuild the patch, use historical experiments, change security settings or expand compatibility to help a user pass a check. Guide only the published RC3 workflow; stop on mismatches or missing recovery readiness.
+
 ## Current scope
 RC3 public prerelease (including exact V4.3 module) published; reference-device functional acceptance PASS. No new device tests or code changes without a material defect. Manual Edition is historical. Independent recovery, other configurations, local generation and third-party rights remain incomplete. See docs/V1_RELEASE.md for authoritative status; historical sections are evidence only. Keep qualified EXE/module bytes unchanged.
 
