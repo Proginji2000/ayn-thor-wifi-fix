@@ -23,5 +23,8 @@ RC2 install and persistence supported by owner logs; RC3 physical stabilization 
 | AYN_Thor_WiFi_Fix_v1.0.0-rc.3-qualified.zip | `76e8699b9504bd469c9dd49221f3a96f6018cc1d5a97f97c933b202fdf289204` |
 | Thor_V43.zip | `166542683ca4814ac547d7315bdb31af2880556846b58c6d1fe0e372b53b4f35` |
 
+## Development credits
+Maintained and physically tested by Proginji2000, with AI-assisted engineering from ChatGPT (OpenAI) and Claude (Anthropic). See [detailed contributor credits](https://github.com/Proginji2000/ayn-thor-wifi-fix/blob/main/CONTRIBUTORS.md). No change to the qualified executable, module or historical commit authorship.
+
 ## Licenses and support
 MIT covers project-owned code/documentation; third-party firmware-derived components retain their respective rights. See the accompanying THOR_V43_THIRD_PARTY_NOTICES.md and Apache-2.0 license text. Full third-party provenance and redistribution rights remain unverified. Independent project, not an official AYN release. Share only redacted logs through issues. Current documentation: https://github.com/Proginji2000/ayn-thor-wifi-fix .
