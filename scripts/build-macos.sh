@@ -15,6 +15,15 @@ DIST="$ROOT/dist"
 BUILD="$ROOT/build"
 APP="$DIST/$APP_NAME.app"
 
+HOST_ARCH=$(uname -m)
+if [ "$HOST_ARCH" = "arm64" ]; then
+    ARM_CC="clang"
+    AMD_CC="clang -arch x86_64"
+else
+    ARM_CC="clang -arch arm64"
+    AMD_CC="clang"
+fi
+
 for tool in go lipo codesign ditto hdiutil /usr/libexec/PlistBuddy; do
     if ! command -v "$tool" >/dev/null 2>&1; then
         echo "missing required tool: $tool" >&2
@@ -33,12 +42,12 @@ else
     echo "node not found; skipping ui-test.js" >&2
 fi
 
-echo "==> build arm64"
-(cd "$ROOT/desktop" && CGO_ENABLED=1 GOOS=darwin GOARCH=arm64 \
+echo "==> build arm64 (host $HOST_ARCH)"
+(cd "$ROOT/desktop" && CGO_ENABLED=1 GOOS=darwin GOARCH=arm64 CC="$ARM_CC" \
     go build -trimpath -buildvcs=false -ldflags "-s -w -X 'main.version=$APP_VERSION_LABEL'" -o "$BUILD/arm64/$BUNDLE_EXEC" .)
 
 echo "==> build amd64"
-(cd "$ROOT/desktop" && CGO_ENABLED=1 GOOS=darwin GOARCH=amd64 CC="clang -arch x86_64" \
+(cd "$ROOT/desktop" && CGO_ENABLED=1 GOOS=darwin GOARCH=amd64 CC="$AMD_CC" \
     go build -trimpath -buildvcs=false -ldflags "-s -w -X 'main.version=$APP_VERSION_LABEL'" -o "$BUILD/amd64/$BUNDLE_EXEC" .)
 
 echo "==> lipo"
