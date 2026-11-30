@@ -5,7 +5,7 @@
 set -eu
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-VERSION=${VERSION:-1.0.0-rc.3-macos.1}
+VERSION=${VERSION:-1.0.0-rc.3-macos.2}
 SHORT_VERSION=${SHORT_VERSION:-1.0.0}
 BUILD_NUMBER=${BUILD_NUMBER:-1}
 APP_NAME="AYN Thor Wi-Fi Fix"

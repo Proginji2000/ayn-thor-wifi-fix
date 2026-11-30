@@ -27,6 +27,11 @@
       "blocker": "adb shell could not find su on the attached test device; no write attempted",
       "install_remove": "NOT_QUALIFIED",
       "post_reboot_verification": "NOT_QUALIFIED",
+      "dependencies": {
+        "adb": "downloads official Platform-Tools into the app support directory",
+        "module": "downloads the exact RC3 Thor_V43.zip with SHA-256 verification",
+        "magisk": "guidance/link only; never installs Magisk, roots or flashes"
+      },
       "notes": [
         "Native AppKit/WKWebView host; same Android scripts and gates.",
         "Android gate lifecycle Go tests require Linux root and GNU coreutils and are skipped on macOS.",

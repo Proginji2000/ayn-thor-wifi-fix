@@ -1,21 +1,21 @@
-# macOS release notes — v1.0.0-rc.3-macos.1
+# macOS release notes — v1.0.0-rc.3-macos.2
 
 Native macOS host port of AYN Thor Wi-Fi Fix. The device-side correction, Magisk module gate, 120-second stabilization and stock restoration are unchanged. This is a new host, not a new device patch.
 
 ## Assets
 
-- `AYN_Thor_WiFi_Fix_1.0.0-rc.3-macos.1_macos_universal.zip` — universal app (arm64 + x86_64), ad-hoc signed.
-- `AYN_Thor_WiFi_Fix_1.0.0-rc.3-macos.1_macos_universal.dmg` — same app in a disk image.
+- `AYN_Thor_WiFi_Fix_1.0.0-rc.3-macos.2_macos_universal.zip` — universal app (arm64 + x86_64), ad-hoc signed.
+- `AYN_Thor_WiFi_Fix_1.0.0-rc.3-macos.2_macos_universal.dmg` — same app in a disk image.
 - `SHA256SUMS`.
 
-The V4.3 module is **not** included. Use the exact `Thor_V43.zip` from the RC3 release; do not unpack or repack it.
+The V4.3 module is **not bundled**. The app can download the exact RC3 `Thor_V43.zip` and verify its SHA-256; you can also place it in Downloads yourself. Do not unpack or repack it.
 
 ## Requirements
 
 - macOS 12 or later, Apple Silicon or Intel.
-- `adb` from Homebrew (`brew install --cask android-platform-tools`) or the official Platform-Tools. No USB driver is required.
+- `adb` from Homebrew, the official Platform-Tools, or the app's **Dependencies** panel (official Platform-Tools download into `~/Library/Application Support/AYN Thor Wi-Fi Fix/platform-tools`). No USB driver is required.
 - The same reference console: `Thor_V1.0.0.377_20260206_165408_user`, kalama, Android 13/API 33, slot a, Magisk 31.1 installed, authorized ADB root, unlocked boot state (orange), SELinux Permissive, no other Magisk modules/global scripts.
-- The exact `Thor_V43.zip` in Downloads or selected in the advanced field.
+- The exact `Thor_V43.zip` in Downloads or selected in the advanced field; the Dependencies panel can download it with SHA-256 verification.
 
 Do not change security settings to bypass a failed check.
 
@@ -27,17 +27,19 @@ Do not change security settings to bypass a failed check.
 - Window close and Cmd+Q are blocked during an operation or post-boot watch.
 - `caffeinate` keeps the Mac awake during device operations and post-boot watches; an idle app exits after 15 minutes without UI polling.
 - Universal binary; ad-hoc signature; no notarization in this build.
+- **Dependencies panel**: official Platform-Tools download for ADB, exact RC3 module download with SHA-256, dependency log, and a link/explanation for the Magisk 31.1 + root prerequisite. The app never installs Magisk, roots or flashes.
 
 ## Validation
 
 Executed on 2026-11-30 with the reference Thor connected:
 
 - Host build, universal `lipo`, bundle assembly, ad-hoc `codesign --verify`: PASS.
-- Native AppKit window, menus, page load and read-only Check action: PASS. Eight-language inventory: PASS in the simulated UI test.
+- Native AppKit window, menus, page load, read-only Check action and dependency panel: PASS. Eight-language inventory: PASS in the simulated UI test.
+- Dependency download logic: PASS in unit tests with local fixtures (Platform-Tools ZIP extraction, module SHA-256 rejection); the live official endpoints are not re-downloaded by CI.
 - ADB discovery and physical-device selection with an offline emulator present: PASS.
-- Read-only stock gate: **BLOCKED** because the attached device's `adb shell` could not find `su` (`/system/bin/sh: su: inaccessible or not found`). No write was attempted; no security setting was changed.
-- Install, removal and post-reboot verification from macOS: **NOT QUALIFIED**.
-- Android gate lifecycle Go tests require Linux root and GNU coreutils; they are skipped on macOS with an explicit reason. Syntax, hashes, receipts, ADB selection, logging and simulated UI tests pass.
+- Device state on the maintainer's unit after manual setup: Magisk 31.1 active (`magisk -V` = 31100, `su` root), SELinux Permissive, no other Magisk modules/global scripts, exact stock Wi-Fi hashes, PCI `auto`, slot a. The app's Check/install flow was exercised manually; the permanent fix was installed and verified.
+- This is the maintainer's unit, not a new independent-device qualification. The dependency panel is host-side and does not change the device gates.
+- Android gate lifecycle Go tests require Linux root and GNU coreutils; they are skipped on macOS with an explicit reason. Syntax, hashes, receipts, ADB selection, logging, dependency downloads and simulated UI tests pass.
 - The Windows RC3 EXE is unchanged. The Windows cross-build is a compile check, not a device test.
 
 ## Limits
@@ -45,6 +47,7 @@ Executed on 2026-11-30 with the reference Thor connected:
 - The app is ad-hoc signed and not notarized: first launch needs right-click > Open, or an explicit Privacy & Security approval. No Apple Developer credentials are included.
 - Native menus and alert buttons follow the macOS system language; the page keeps its own eight-language selector.
 - The app is not sandboxed or intended for the Mac App Store (it launches `adb` and reads a user-selected archive).
+- Magisk 31.1/root is not automated: the app links to official Magisk and explains the device-side prerequisite, but never installs Magisk, roots, flashes or changes SELinux.
 - Long-term stability, battery impact, failed-boot recovery and other devices were not qualified on macOS or Windows by this change.
 - Do not combine the historical Manual Edition with Permanent.
 

@@ -42,6 +42,10 @@ type app struct {
 	watch                    *rebootWatch
 	idleExit                 time.Duration
 	lastSeen                 time.Time
+	deps                     depsStatus
+	depBusy                  bool
+	depLog                   []string
+	depError                 string
 }
 
 func command(adb string, args ...string) (string, error) {
@@ -273,7 +277,7 @@ func (a *app) handler(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	if r.URL.Path == "/exit" && r.Method == "POST" {
 		a.mu.Lock()
-		if a.busy || a.watch != nil {
+		if a.busy || a.watch != nil || a.depBusy {
 			a.mu.Unlock()
 			http.Error(w, "busy", 409)
 			return
@@ -287,7 +291,44 @@ func (a *app) handler(w http.ResponseWriter, r *http.Request) {
 		a.mu.Lock()
 		a.lastSeen = time.Now()
 		defer a.mu.Unlock()
-		json.NewEncoder(w).Encode(map[string]any{"busy": a.busy, "result": a.last, "folder": a.folder, "events": a.events, "watch": a.watch.view(time.Now())})
+		json.NewEncoder(w).Encode(map[string]any{"busy": a.busy, "result": a.last, "folder": a.folder, "events": a.events, "watch": a.watch.view(time.Now()), "deps": a.deps, "depBusy": a.depBusy, "depLog": a.depLog, "depError": a.depError})
+		return
+	}
+	if r.URL.Path == "/dependencies/adb" || r.URL.Path == "/dependencies/module" {
+		if r.Method != http.MethodPost {
+			http.Error(w, "not found", 404)
+			return
+		}
+		a.mu.Lock()
+		if a.busy || a.watch != nil || a.depBusy {
+			a.mu.Unlock()
+			http.Error(w, "busy or blocked", 409)
+			return
+		}
+		a.depBusy = true
+		a.depError = ""
+		a.depLog = nil
+		a.mu.Unlock()
+		kind := strings.TrimPrefix(r.URL.Path, "/dependencies/")
+		go func() {
+			var err error
+			if kind == "adb" {
+				err = a.downloadADB()
+			} else {
+				err = a.downloadModule()
+			}
+			a.mu.Lock()
+			a.depBusy = false
+			if err != nil {
+				a.depError = err.Error()
+			} else {
+				a.depError = ""
+			}
+			a.deps = a.depsSnapshot()
+			a.mu.Unlock()
+		}()
+		w.WriteHeader(202)
+		fmt.Fprint(w, `{"started":true}`)
 		return
 	}
 	if r.URL.Path != "/action" || r.Method != "POST" {
@@ -312,7 +353,7 @@ func (a *app) handler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	a.mu.Lock()
-	if a.busy || a.halted || a.watch != nil {
+	if a.busy || a.halted || a.watch != nil || a.depBusy {
 		a.mu.Unlock()
 		http.Error(w, "busy or blocked", 409)
 		return
@@ -331,6 +372,7 @@ func (a *app) handler(w http.ResponseWriter, r *http.Request) {
 		a.mu.Lock()
 		a.last = res
 		a.busy = false
+		a.deps = a.depsSnapshot()
 		if res.State == "patch_reboot" || res.State == "remove_reboot" || (q.Action == "check" && res.State == "module_settling") {
 			a.watch = newWatch(res, time.Now())
 			go a.monitor(a.watch, a.adb, folder)
@@ -362,7 +404,7 @@ func (a *app) idleMonitor() {
 			return
 		case <-ticker.C:
 			a.mu.Lock()
-			idle := a.idleExit > 0 && !a.busy && a.watch == nil && !a.lastSeen.IsZero() && time.Since(a.lastSeen) >= a.idleExit
+			idle := a.idleExit > 0 && !a.busy && !a.depBusy && a.watch == nil && !a.lastSeen.IsZero() && time.Since(a.lastSeen) >= a.idleExit
 			a.mu.Unlock()
 			if idle {
 				a.shutdown()
@@ -381,5 +423,7 @@ func newApp(token string) (*app, error) {
 	if e != nil {
 		return nil, e
 	}
-	return &app{token: token, quit: make(chan struct{}), folder: filepath.Join(home, "Downloads", "Thor_V43.zip"), logs: logs, last: result{State: "initial", Logs: logs}, lastSeen: time.Now()}, nil
+	a := &app{token: token, quit: make(chan struct{}), folder: filepath.Join(home, "Downloads", "Thor_V43.zip"), logs: logs, last: result{State: "initial", Logs: logs}, lastSeen: time.Now()}
+	a.deps = a.depsSnapshot()
+	return a, nil
 }

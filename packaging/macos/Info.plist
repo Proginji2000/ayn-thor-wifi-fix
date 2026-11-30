@@ -9,7 +9,7 @@
 	<key>CFBundleExecutable</key>
 	<string>ayn-thor-wifi-fix</string>
 	<key>CFBundleGetInfoString</key>
-	<string>AYN Thor Wi-Fi Fix v1.0.0-rc.3-macos.1</string>
+	<string>AYN Thor Wi-Fi Fix v1.0.0-rc.3-macos.2</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>

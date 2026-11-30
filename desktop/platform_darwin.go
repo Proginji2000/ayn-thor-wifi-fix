@@ -75,7 +75,7 @@ func powerMonitor(a *app) {
 			return
 		case <-ticker.C:
 			a.mu.Lock()
-			on := a.busy || a.watch != nil
+			on := a.busy || a.depBusy || a.watch != nil
 			a.mu.Unlock()
 			setPower(on)
 		}

@@ -10,7 +10,7 @@ Independent project addressing the intermittent Android Wi-Fi scanner stall. Ins
 - [Release v1.0.0-rc.3](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/tag/v1.0.0-rc.3) — EXE, application ZIP, module, checksums and third-party notices.
 - [Windows EXE](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/download/v1.0.0-rc.3/AYN_Thor_WiFi_Fix_v1.0.0-rc.3.exe)
 - [Thor_V43.zip](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/download/v1.0.0-rc.3/Thor_V43.zip) — required exact module; do not unpack or repack.
-- **macOS (native, universal)**: build with `./scripts/build-macos.sh`; see [macOS build](docs/BUILD_MACOS.md). The app is ad-hoc signed and not notarized.
+- **macOS (native, universal)**: build with `./scripts/build-macos.sh`; see [macOS build](docs/BUILD_MACOS.md). The app is ad-hoc signed and not notarized. Its **Dependencies** panel can download the official Platform-Tools for ADB and the exact `Thor_V43.zip` (SHA-256 checked).
 - [Installation and restoration guide](docs/community/en.md)
 
 The application ZIP does not embed the separate module. The Windows EXE is unsigned; the macOS app is ad-hoc signed and not notarized. See [release notes](docs/RELEASE_NOTES_RC3.md) for the Windows checksums and requirements.
@@ -20,6 +20,7 @@ Only one AYN Thor was qualified: `Thor_V1.0.0.377_20260206_165408_user`, kalama,
 
 **Host platforms:** Windows x64 (RC3) and macOS 12+ (universal native app, Apple Silicon and Intel). The macOS host keeps the same device-side scripts and gates.
 - Guided ADB, USB, firmware and archive checks.
+- Dependencies panel: official ADB/Platform-Tools and module download with SHA-256; Magisk/root guidance only (no flash/root).
 - Permanent correction and Wi-Fi stock restoration.
 - Bounded 120-second post-boot stabilization and final read-only verification.
 - Logs: `logs/session-*/` beside the Windows EXE; `~/Library/Logs/AYN Thor Wi-Fi Fix/session-*/` for the macOS app.
@@ -29,7 +30,7 @@ Only one AYN Thor was qualified: `Thor_V1.0.0.377_20260206_165408_user`, kalama,
 RC2 installation and persistence verified in owner logs; RC3 stabilization accepted by the owner (raw RC3 log not supplied). RC3 device qualification is unchanged. Host-side, Go tests, simulated JS and the universal macOS build pass; the Android gate lifecycle tests require Linux root/GNU coreutils and are skipped on macOS. macOS install/removal are not device-qualified yet. Other devices/builds, real boot failure recovery, prolonged stability and battery impact are unqualified. Do not combine the historical Manual Edition with Permanent.
 
 ## macOS (native port)
-The `desktop/` tree builds both the existing Windows EXE and a native universal macOS app (AppKit + WKWebView). It keeps the eight-language UI and the exact Android scripts/gates, and never bundles the V4.3 module. Build with `./scripts/build-macos.sh`; the ad-hoc signed app is in `dist/`. On first launch, macOS Gatekeeper requires right-click > Open. See [macOS build](docs/BUILD_MACOS.md).
+The `desktop/` tree builds both the existing Windows EXE and a native universal macOS app (AppKit + WKWebView). It keeps the eight-language UI and the exact Android scripts/gates, and never bundles the V4.3 module. The Dependencies panel downloads official Platform-Tools for ADB and the exact RC3 module with SHA-256 verification; Magisk 31.1/root remains a Thor-side prerequisite and the app does not flash or root. Build with `./scripts/build-macos.sh`; the ad-hoc signed app is in `dist/`. On first launch, macOS Gatekeeper requires right-click > Open. See [macOS build](docs/BUILD_MACOS.md).
 
 ## Documentation and support
 - [Current release status](docs/V1_RELEASE.md) · [Firmware matrix](compatibility/firmware-matrix.json) · [Desktop sources](desktop/) · [macOS build](docs/BUILD_MACOS.md)

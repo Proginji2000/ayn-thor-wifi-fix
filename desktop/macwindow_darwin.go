@@ -21,7 +21,7 @@ func goCanQuit() C.int {
 	}
 	guiApp.mu.Lock()
 	defer guiApp.mu.Unlock()
-	if guiApp.busy || guiApp.watch != nil {
+	if guiApp.busy || guiApp.depBusy || guiApp.watch != nil {
 		return 0
 	}
 	return 1

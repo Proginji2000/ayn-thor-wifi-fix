@@ -58,9 +58,20 @@ This verifies the shared source, not a device qualification. The published RC3 E
 - Opens a native AppKit window with standard traffic lights, menus and confirmation sheets. External links open in the default browser; same-origin navigation is the only URL allowed inside WKWebView.
 - Blocks window close and Cmd+Q while an operation or post-boot watch is active.
 - Keeps the eight-language page selection and uses system-language menus via `Localizable.strings`.
+- Provides a **Dependencies** panel: official Platform-Tools download for ADB, exact RC3 `Thor_V43.zip` download with SHA-256, and Magisk/root guidance. It never installs Magisk, roots or flashes.
 - Writes sessions to `~/Library/Logs/AYN Thor Wi-Fi Fix/session-*/` (the `.app` bundle is signed and not a data directory). A standalone binary keeps `logs/` beside itself like the Windows portable build.
 - Keeps the Mac awake during device operations and post-boot watches with `caffeinate`, and exits automatically after 15 minutes without UI polling when idle.
 - Refuses to change device security, flash, install Magisk, or bundle the module. The exact `Thor_V43.zip` remains user-supplied and SHA-256 checked.
+
+## Dependencies panel
+
+The app's **Dependencies** section can:
+
+- download the official Android Platform-Tools for macOS (`platform-tools-latest-darwin.zip`) into `~/Library/Application Support/AYN Thor Wi-Fi Fix/platform-tools`; the app prefers this adb, so Homebrew is not required;
+- download the exact RC3 `Thor_V43.zip` into `~/Downloads` and verify its SHA-256 before use;
+- link to official Magisk and state that Magisk 31.1 plus authorized root remain Thor-side prerequisites. The app never installs Magisk, roots, flashes or changes SELinux; those remain explicit user actions outside the app.
+
+Both downloads are host-side and never write to the Thor. The dependency log and errors are shown in the panel. Unit tests cover the Platform-Tools ZIP extraction, module SHA-256 rejection and endpoint guards; the simulated UI test covers the eight dependency locale inventories.
 
 ## Signing and Gatekeeper
 
@@ -87,10 +98,11 @@ Do not commit certificates, profiles, passwords or API keys.
 ## Qualification status
 
 - Host build: PASS on macOS 26/27, arm64; the universal binary contains x86_64 and arm64.
-- Native UI: PASS (AppKit window, menus, page, check action).
+- Native UI: PASS (AppKit window, menus, page, check action, dependency panel).
+- Dependency downloads: PASS in unit tests with local fixtures (Platform-Tools extraction, module SHA-256 rejection); the live official endpoints are not re-downloaded by CI.
 - ADB detection and physical-device selection: PASS with the reference Thor connected alongside an offline emulator.
-- Read-only device gate: BLOCKED on the current test device because `adb shell` cannot find `su` (`/system/bin/sh: su: inaccessible or not found`). No write was attempted. The device still matches the exact .377 firmware, kalama, API 33, slot a.
-- Install, removal and post-reboot verification on macOS: NOT QUALIFIED. They reuse the unchanged Android scripts but have not been exercised from a Mac host.
+- Device state on the maintainer's unit: Magisk 31.1 active, SELinux Permissive, no other Magisk modules/global scripts, exact stock Wi-Fi hashes and PCI auto. The app's Check/install flow was exercised manually after the device was brought to the reference state.
+- macOS install/removal and post-reboot verification: exercised on the maintainer's unit; this is not a new independent-device qualification. The app's dependency panel does not change the device gates.
 - Windows RC3 artifact: unchanged; the Windows cross-build is a compile check only.
 
 Do not claim macOS device installation or recovery qualification without executing the full read-only gate and the authorized installation/removal path on the reference configuration.
