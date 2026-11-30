@@ -1,0 +1,30 @@
+/* AYN Thor Wi-Fi Fix — native macOS menu and dialog strings. */
+
+"app.name" = "AYN Thor Wi-Fi Fix";
+"menu.about" = "关于 AYN Thor Wi-Fi Fix";
+"menu.services" = "服务";
+"menu.hide" = "隐藏 AYN Thor Wi-Fi Fix";
+"menu.hideOthers" = "隐藏其他";
+"menu.showAll" = "全部显示";
+"menu.quit" = "退出 AYN Thor Wi-Fi Fix";
+"menu.file" = "文件";
+"menu.close" = "关闭窗口";
+"menu.edit" = "编辑";
+"menu.undo" = "撤销";
+"menu.redo" = "重做";
+"menu.cut" = "剪切";
+"menu.copy" = "拷贝";
+"menu.paste" = "粘贴";
+"menu.delete" = "删除";
+"menu.selectAll" = "全选";
+"menu.window" = "窗口";
+"menu.minimize" = "最小化";
+"menu.zoom" = "缩放";
+"menu.fullScreen" = "进入全屏幕";
+"menu.bringAllToFront" = "前置全部窗口";
+"menu.help" = "帮助";
+"menu.helpItem" = "AYN Thor Wi-Fi Fix 帮助";
+"dialog.busy.title" = "操作进行中";
+"dialog.busy.message" = "操作进行期间请勿关闭应用。";
+"button.ok" = "好";
+"button.cancel" = "取消";

@@ -4,6 +4,8 @@
 
 **公开预发布版 v1.0.0-rc.3，仅在一台参考设备上验证。** [下载](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/tag/v1.0.0-rc.3)。
 
+**macOS 12+：** `desktop/` 目录提供原生通用应用。macOS 无需 USB 驱动；请使用 `brew install --cask android-platform-tools` 或官方 Platform-Tools 安装 `adb`。参见 [macOS 构建](../BUILD_MACOS.md)。
+
 ## 前提条件
 备份数据并确保有独立恢复方案。仅测试了 `Thor_V1.0.0.377_20260206_165408_user`、kalama、Android 13/API 33、a 槽位、Windows x64、已安装 Magisk 31.1 且授权 ADB root、解锁启动状态（orange）、SELinux Permissive，无其他 Magisk 模块或全局脚本。其他设备、固件、槽位及 OTA 未验证。不得修改安全设置来绕过检查失败。初始 root、刷写及真实启动故障恢复不在本指南范围内。
 

@@ -13,6 +13,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"strings"
 	"time"
 )
@@ -35,7 +36,7 @@ var permanentGate string
 var names = []string{"worker.sh", "enable.sh", "bundle/input.jar", "bundle/service-wifi.odex", "bundle/service-wifi.vdex"}
 var hashes = []string{"87da2139d36299dcc145c2732f078e264f7424742df703daf845e2ab8f9b6c2f", "1b9c926910ffb6f44764557590dcdad5f8426e19ab3d64b588beacf7dc4ebb46", "3a4f3d5df69a2c7ed733c5454599921ab98974d243b4c4448391812a3e468202", "5f52a3e8434bc473821d661fcb56cafee666960c42068cb57673176fe8460d41", "cd07ab2a5645cae97b114c5c33b3f60b2f96cfe4ad15d300dddf7c3c89efd67c"}
 
-const version = "AYN Thor Wi-Fi Fix v1.0.0-rc.3 - pilote prive"
+var version = "AYN Thor Wi-Fi Fix v1.0.0-rc.3-macos.1 - pilote prive"
 
 func sha(b []byte) string   { return fmt.Sprintf("%x", sha256.Sum256(b)) }
 func quote(s string) string { return "'" + strings.ReplaceAll(s, "'", "'\"'\"'") + "'" }
@@ -409,23 +410,48 @@ echo MANUAL_ACTIVE_VERIFIED
 	_, e := d.expect("active-check", s, "MANUAL_ACTIVE_VERIFIED", 90*time.Second)
 	return e
 }
+func regularFile(p string) bool {
+	st, e := os.Stat(p)
+	return e == nil && st.Mode().IsRegular()
+}
 func findADB() string {
-	p := filepath.Join(os.Getenv("LOCALAPPDATA"), "Android", "platform-tools", "adb.exe")
-	if s, e := os.Stat(p); e == nil && s.Mode().IsRegular() {
-		return p
+	home, _ := os.UserHomeDir()
+	var fixed []string
+	switch runtime.GOOS {
+	case "windows":
+		if local := os.Getenv("LOCALAPPDATA"); local != "" {
+			fixed = append(fixed, filepath.Join(local, "Android", "platform-tools", "adb.exe"))
+		}
+		fixed = append(fixed,
+			filepath.Join(home, "Downloads", "platform-tools", "adb.exe"),
+			filepath.Join(home, "Downloads", "platform-tools", "platform-tools", "adb.exe"))
+	case "darwin":
+		// Homebrew and Android Studio first: a quarantined adb extracted from a
+		// ZIP in Downloads is a common first-run failure on macOS.
+		fixed = append(fixed,
+			"/opt/homebrew/bin/adb",
+			"/usr/local/bin/adb",
+			filepath.Join(home, "Library", "Android", "sdk", "platform-tools", "adb"))
 	}
-	if home, e := os.UserHomeDir(); e == nil {
-		for _, p := range []string{filepath.Join(home, "Downloads", "platform-tools", "adb.exe"), filepath.Join(home, "Downloads", "platform-tools", "platform-tools", "adb.exe")} {
-			if st, e := os.Stat(p); e == nil && st.Mode().IsRegular() {
+	for _, p := range fixed {
+		if regularFile(p) {
+			return p
+		}
+	}
+	for _, n := range []string{"adb.exe", "adb"} {
+		if p, e := exec.LookPath(n); e == nil {
+			return p
+		}
+	}
+	if runtime.GOOS == "darwin" {
+		for _, p := range []string{
+			filepath.Join(home, "Downloads", "platform-tools", "adb"),
+			filepath.Join(home, "Downloads", "platform-tools", "platform-tools", "adb"),
+		} {
+			if regularFile(p) {
 				return p
 			}
 		}
-	}
-	if p, e := exec.LookPath("adb.exe"); e == nil {
-		return p
-	}
-	if p, e := exec.LookPath("adb"); e == nil {
-		return p
 	}
 	return ""
 }
@@ -440,7 +466,7 @@ func consoleMain() {
 	fmt.Println("Uniquement AYN Thor .377, Magisk 31.1 deja autorise. Pas de flash, pas de root automatique.")
 	adb := findADB()
 	if adb == "" {
-		adb = ask("Chemin complet vers adb.exe: ")
+		adb = ask("Chemin complet vers adb: ")
 	}
 	if adb == "" {
 		return

@@ -14,6 +14,18 @@ func TestUSBStates(t *testing.T) {
 		}
 	}
 }
+func TestUSBSelectionIgnoresEmulators(t *testing.T) {
+	state, serial := usbSelection("List of devices attached\nemulator-5554 offline\nR58M1234 device\n")
+	if state != "connected" || serial != "R58M1234" {
+		t.Fatalf("got %q %q", state, serial)
+	}
+	if state, serial = usbSelection("List of devices attached\nemulator-5554 device\n"); state != "usb_missing" || serial != "" {
+		t.Fatalf("emulator counted: %q %q", state, serial)
+	}
+	if state, _ = usbSelection("List of devices attached\nemulator-5554 device\nR58M1234 device\nR58M5678 device\n"); state != "multiple" {
+		t.Fatalf("multiple physical: %q", state)
+	}
+}
 func TestLocalAccess(t *testing.T) {
 	a := &app{host: "127.0.0.1:12345", token: "testsecret", quit: make(chan struct{}), last: result{State: "initial"}}
 	for _, x := range []struct {

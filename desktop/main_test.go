@@ -4,6 +4,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 )
@@ -39,6 +40,12 @@ func TestInvalidInput(t *testing.T) {
 }
 func fixture(t *testing.T) (string, [][]byte, string, string) {
 	t.Helper()
+	// This fixture executes the Android gate scripts against the host. They
+	// assume Linux root-owned paths and GNU coreutils (stat -c, mv -T); macOS
+	// validates their syntax in TestRealGateSyntax and runs them on-device.
+	if runtime.GOOS == "darwin" {
+		t.Skip("Android gate lifecycle requires Linux root with GNU coreutils")
+	}
 	old := append([]string(nil), hashes...)
 	t.Cleanup(func() { hashes = old })
 	payload := [][]byte{worker, enable, []byte("INERT JAR"), []byte("INERT ODEX"), []byte("INERT VDEX")}

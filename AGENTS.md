@@ -8,6 +8,9 @@ For installation, diagnosis or restoration requests from community users, follow
 ## Current scope
 RC3 public prerelease (including exact V4.3 module) published; reference-device functional acceptance PASS. No new device tests or code changes without a material defect. Manual Edition is historical. Independent recovery, other configurations, local generation and third-party rights remain incomplete. See docs/V1_RELEASE.md for authoritative status; historical sections are evidence only. Keep qualified EXE/module bytes unchanged.
 
+## macOS native port (2026-11-30)
+The `desktop/` tree now builds both the Windows executable and a native universal macOS app (AppKit + WKWebView, cgo, ad-hoc signed). The eight-language UI and the exact Android scripts/gates are shared. Host build, UI, ADB discovery and physical-device selection PASS. The read-only gate is BLOCKED on the attached test device because `adb shell` cannot find `su`; no write was attempted. macOS install/removal and post-reboot verification are NOT QUALIFIED. Android gate lifecycle Go tests require Linux root/GNU coreutils and skip on macOS; do not claim device qualification from a macOS host. Never bundle Thor_V43.zip or bypass a failed security/root check.
+
 ## Mandatory workflow
 1. Inventory repository and local inputs. Verify exact firmware and all expected stock hashes. Reject unknown or mixed artifacts; do not guess offsets or reuse another build's binaries.
 2. Reproduce the established local build with pinned dependencies, independent output checks, and tests. Keep firmware-derived artifacts outside Git and CI uploads; existing release asset availability does not establish further redistribution rights. Verify semantic changes and report any nondeterminism.

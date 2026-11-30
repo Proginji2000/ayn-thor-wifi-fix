@@ -5,9 +5,10 @@
 
 - [Download release](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/tag/v1.0.0-rc.3) — seven assets, including the separately required Thor_V43.zip, verified via GitHub API.
 - [Release notes and published checksums](RELEASE_NOTES_RC3.md) · [English guide](community/en.md) · [French guide](community/fr.md) · [License scope](LICENSE_SCOPE.md).
+- Native macOS host (v1.0.0-rc.3-macos.1): host build, native UI and physical-device ADB selection PASS; the read-only stock gate is blocked on the attached test device because `adb shell` cannot find `su`; macOS install/removal and post-reboot verification are **NOT QUALIFIED**. See [macOS build](BUILD_MACOS.md), [macOS release notes](RELEASE_NOTES_MACOS.md) and [host matrix](../compatibility/host-platforms.json).
 - Exact reference firmware `Thor_V1.0.0.377_20260206_165408_user`, slot a, existing Magisk 31.1, authorized ADB root, unlocked boot state orange, SELinux Permissive, no other modules/global scripts. No other device qualified.
 - RC2 installation and persistence supported by supplied logs; RC3 stabilization accepted by owner, raw RC3 logs not supplied. Do not repeat the same physical tests without changed inputs.
-- Windows sources committed at 1e41915; EXE and module unchanged. GitHub asset metadata SHA-256 matches the qualified EXE and module. The qualified distribution ZIP has its own distinct digest listed in the release notes.
+- Windows sources committed at 1e41915; EXE and module unchanged. GitHub asset metadata SHA-256 matches the qualified EXE and module. The qualified distribution ZIP has its own distinct digest listed in the release notes. The `windows/` tree is now `desktop/` and builds both the Windows EXE and the native macOS app; the RC3 EXE asset is not rebuilt or replaced.
 - Module published by maintainer with Apache-2.0 text and third-party attribution. Exact vendor rights remain unverified. No claim of legal clearance. Independent-device qualification, real boot-failure recovery, battery/extended-use tests, public local generation and native translation review remain outstanding.
 - Do not bypass compatibility checks, combine editions, flash boot partitions or alter security settings. Keep logs private unless redacted.
 
@@ -30,7 +31,7 @@ Owner v0.4 acceptance: PASS (reported). V1 candidate: local automated tests PASS
 5. Run diagnostics. Stop on incompatibility. After confirmed installation/removal preparation, reboot normally, leave the installer running and allow automatic post-boot verification. Restore Wi-Fi means removing the fix, not undoing root or restoring partitions.
 
 ## Logs
-Technical logs reside in `logs/session-*/` beside the executable in RC2 (RC1 used the user profile). Review/redact device IDs, network data and paths before sharing; no raw logs in Git.
+Technical logs reside in `logs/session-*/` beside the executable in RC2 (RC1 used the user profile); the native macOS app uses `~/Library/Logs/AYN Thor Wi-Fi Fix/session-*/`. Review/redact device IDs, network data and paths before sharing; no raw logs in Git.
 
 ## Release gates
 - Test V1 contextual help, failure states and log path on Windows with the reference Thor; no repeat installation is needed for UI-only checks if core source remains identical.

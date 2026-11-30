@@ -2,30 +2,38 @@
 
 [English](docs/community/en.md) · [Français](docs/community/fr.md) · [Español](docs/community/es.md) · [Deutsch](docs/community/de.md) · [简体中文](docs/community/zh-CN.md) · [日本語](docs/community/ja.md) · [한국어](docs/community/ko.md) · [Русский](docs/community/ru.md) · [README français](README.fr.md)
 
-**Public prerelease v1.0.0-rc.3 | Permanent Wi-Fi correction | Windows x64**
+**Public prerelease v1.0.0-rc.3 | Permanent Wi-Fi correction | Windows x64 · macOS 12+ (universal, native)**
 
-Independent project addressing the intermittent Android Wi-Fi scanner stall. Install once on the reference configuration; the Magisk module then activates after boot without the Windows application. No claim of official AYN affiliation.
+Independent project addressing the intermittent Android Wi-Fi scanner stall. Install once on the reference configuration; the Magisk module then activates after boot without the desktop application. No claim of official AYN affiliation.
 
 ## Download
 - [Release v1.0.0-rc.3](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/tag/v1.0.0-rc.3) — EXE, application ZIP, module, checksums and third-party notices.
 - [Windows EXE](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/download/v1.0.0-rc.3/AYN_Thor_WiFi_Fix_v1.0.0-rc.3.exe)
 - [Thor_V43.zip](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/download/v1.0.0-rc.3/Thor_V43.zip) — required exact module; do not unpack or repack.
+- **macOS (native, universal)**: build with `./scripts/build-macos.sh`; see [macOS build](docs/BUILD_MACOS.md). The app is ad-hoc signed and not notarized.
 - [Installation and restoration guide](docs/community/en.md)
 
-The application ZIP does not embed the separate module. The EXE is unsigned. See [release notes](docs/RELEASE_NOTES_RC3.md) for checksums and requirements.
+The application ZIP does not embed the separate module. The Windows EXE is unsigned; the macOS app is ad-hoc signed and not notarized. See [release notes](docs/RELEASE_NOTES_RC3.md) for the Windows checksums and requirements.
 
 ## Compatibility and features
 Only one AYN Thor was qualified: `Thor_V1.0.0.377_20260206_165408_user`, kalama, Android 13/API 33, slot a, existing Magisk 31.1, authorized ADB root, unlocked boot state (orange), SELinux Permissive, no other Magisk modules/global scripts. Do not change security settings to bypass checks.
+
+**Host platforms:** Windows x64 (RC3) and macOS 12+ (universal native app, Apple Silicon and Intel). The macOS host keeps the same device-side scripts and gates.
 - Guided ADB, USB, firmware and archive checks.
 - Permanent correction and Wi-Fi stock restoration.
 - Bounded 120-second post-boot stabilization and final read-only verification.
-- Portable logs under `logs/session-*/` beside the executable.
+- Logs: `logs/session-*/` beside the Windows EXE; `~/Library/Logs/AYN Thor Wi-Fi Fix/session-*/` for the macOS app.
+- Native macOS AppKit window, menus, confirmation sheets and external links in the default browser.
 - Eight UI languages; newer help/messages FR/EN with English fallback.
 
-RC2 installation and persistence verified in owner logs; RC3 stabilization accepted by the owner (raw RC3 log not supplied). 31 Go tests, vet, simulated JS and Windows cross-build passed. Other devices/builds, real boot failure recovery, prolonged stability and battery impact are unqualified. Do not combine the historical Manual Edition with Permanent.
+RC2 installation and persistence verified in owner logs; RC3 stabilization accepted by the owner (raw RC3 log not supplied). RC3 device qualification is unchanged. Host-side, Go tests, simulated JS and the universal macOS build pass; the Android gate lifecycle tests require Linux root/GNU coreutils and are skipped on macOS. macOS install/removal are not device-qualified yet. Other devices/builds, real boot failure recovery, prolonged stability and battery impact are unqualified. Do not combine the historical Manual Edition with Permanent.
+
+## macOS (native port)
+The `desktop/` tree builds both the existing Windows EXE and a native universal macOS app (AppKit + WKWebView). It keeps the eight-language UI and the exact Android scripts/gates, and never bundles the V4.3 module. Build with `./scripts/build-macos.sh`; the ad-hoc signed app is in `dist/`. On first launch, macOS Gatekeeper requires right-click > Open. See [macOS build](docs/BUILD_MACOS.md).
 
 ## Documentation and support
-- [Current release status](docs/V1_RELEASE.md) · [Firmware matrix](compatibility/firmware-matrix.json) · [Windows sources](windows/)
+- [Current release status](docs/V1_RELEASE.md) · [Firmware matrix](compatibility/firmware-matrix.json) · [Desktop sources](desktop/) · [macOS build](docs/BUILD_MACOS.md)
+- [macOS release notes](docs/RELEASE_NOTES_MACOS.md) · [Host platform matrix](compatibility/host-platforms.json)
 - [Historical technical evidence](docs/TEST_RESULTS.md) · [Permanent Edition](docs/PERMANENT_EDITION.md) · [Manual Edition](docs/MANUAL_EDITION.md) · [Recovery limits](docs/RECOVERY_GATE.md)
 - [Community release history](docs/COMMUNITY_RELEASE.md) · [Development handoff](docs/HANDOFF.md) · [Upstream report](docs/UPSTREAM_REPORT.md)
 - [Report an issue](https://github.com/Proginji2000/ayn-thor-wifi-fix/issues) — redact logs; do not upload device identifiers, firmware or boot images.

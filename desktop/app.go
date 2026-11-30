@@ -36,9 +36,12 @@ type app struct {
 	last                     result
 	host                     string
 	quit                     chan struct{}
+	quitOnce                 sync.Once
 	halted                   bool
 	events                   []liveEvent
 	watch                    *rebootWatch
+	idleExit                 time.Duration
+	lastSeen                 time.Time
 }
 
 func command(adb string, args ...string) (string, error) {
@@ -49,26 +52,39 @@ func command(adb string, args ...string) (string, error) {
 	b, e := c.CombinedOutput()
 	return strings.ReplaceAll(string(b), "\r", ""), e
 }
-func usbState(s string) string {
+func usbSelection(s string) (state, serial string) {
 	count := 0
-	state := "usb_missing"
+	state = "usb_missing"
 	for _, l := range strings.Split(s, "\n") {
 		f := strings.Fields(l)
 		if len(f) < 2 || strings.HasPrefix(l, "List of") || strings.HasPrefix(l, "*") {
+			continue
+		}
+		// A developer Mac often has an emulator attached. The installer targets
+		// one physical Thor, so emulator transports never count as candidates.
+		if strings.HasPrefix(f[0], "emulator-") {
 			continue
 		}
 		switch f[1] {
 		case "device", "unauthorized", "offline":
 			count++
 			state = f[1]
+			if state == "device" {
+				serial = f[0]
+			}
 		}
 	}
 	if count > 1 {
-		return "multiple"
+		return "multiple", ""
 	}
 	if count == 1 && state == "device" {
-		return "connected"
+		return "connected", serial
 	}
+	return state, ""
+}
+
+func usbState(s string) string {
+	state, _ := usbSelection(s)
 	return state
 }
 func diagnostic(d *device, folder string) result {
@@ -87,15 +103,14 @@ func diagnostic(d *device, folder string) result {
 		r.State = "usb_missing"
 		return r
 	}
-	r.State = usbState(o)
+	state, serial := usbSelection(o)
+	r.State = state
 	if r.State != "connected" {
 		return r
 	}
 	r.USB = true
 	d.emit("usb_ok", "")
-	serial, e := command(d.adb, "-d", "get-serialno")
-	serial = strings.TrimSpace(serial)
-	if e != nil || !regexp.MustCompile(`^[A-Za-z0-9._:-]{1,128}$`).MatchString(serial) || (d.serial != "" && d.serial != serial) {
+	if !regexp.MustCompile(`^[A-Za-z0-9._:-]{1,128}$`).MatchString(serial) || (d.serial != "" && d.serial != serial) {
 		r.State = "blocked"
 		r.Detail = "DEVICE_CHANGED"
 		return r
@@ -244,6 +259,9 @@ func (a *app) handler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if r.URL.Path == "/" && r.Method == "GET" && r.URL.Query().Get("key") == a.token {
+		a.mu.Lock()
+		a.lastSeen = time.Now()
+		a.mu.Unlock()
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		fmt.Fprint(w, strings.ReplaceAll(page, "__TOKEN__", a.token))
 		return
@@ -255,21 +273,19 @@ func (a *app) handler(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	if r.URL.Path == "/exit" && r.Method == "POST" {
 		a.mu.Lock()
-		defer a.mu.Unlock()
-		if a.busy {
+		if a.busy || a.watch != nil {
+			a.mu.Unlock()
 			http.Error(w, "busy", 409)
 			return
 		}
+		a.mu.Unlock()
 		fmt.Fprint(w, `{"closed":true}`)
-		select {
-		case <-a.quit:
-		default:
-			close(a.quit)
-		}
+		a.shutdown()
 		return
 	}
 	if r.URL.Path == "/status" && r.Method == "GET" {
 		a.mu.Lock()
+		a.lastSeen = time.Now()
 		defer a.mu.Unlock()
 		json.NewEncoder(w).Encode(map[string]any{"busy": a.busy, "result": a.last, "folder": a.folder, "events": a.events, "watch": a.watch.view(time.Now())})
 		return
@@ -327,6 +343,35 @@ func (a *app) handler(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(202)
 	fmt.Fprint(w, `{"started":true}`)
 }
+
+func (a *app) shutdown() {
+	if a.quit == nil {
+		return
+	}
+	a.quitOnce.Do(func() { close(a.quit) })
+}
+
+// The native window closes the process directly; this idle guard is for the
+// macOS browser fallback and for an orphaned tab. It never fires mid-operation.
+func (a *app) idleMonitor() {
+	ticker := time.NewTicker(30 * time.Second)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-a.quit:
+			return
+		case <-ticker.C:
+			a.mu.Lock()
+			idle := a.idleExit > 0 && !a.busy && a.watch == nil && !a.lastSeen.IsZero() && time.Since(a.lastSeen) >= a.idleExit
+			a.mu.Unlock()
+			if idle {
+				a.shutdown()
+				return
+			}
+		}
+	}
+}
+
 func newApp(token string) (*app, error) {
 	home, e := os.UserHomeDir()
 	if e != nil {
@@ -336,5 +381,5 @@ func newApp(token string) (*app, error) {
 	if e != nil {
 		return nil, e
 	}
-	return &app{token: token, quit: make(chan struct{}), folder: filepath.Join(home, "Downloads", "Thor_V43.zip"), logs: logs, last: result{State: "initial", Logs: logs}}, nil
+	return &app{token: token, quit: make(chan struct{}), folder: filepath.Join(home, "Downloads", "Thor_V43.zip"), logs: logs, last: result{State: "initial", Logs: logs}, lastSeen: time.Now()}, nil
 }
