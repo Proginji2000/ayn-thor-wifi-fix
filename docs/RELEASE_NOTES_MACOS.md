@@ -1,11 +1,11 @@
-# macOS release notes — v1.0.0-rc.3-macos.2
+# macOS release notes — v1.0.0-rc.3-macos.3
 
 Native macOS host port of AYN Thor Wi-Fi Fix. The device-side correction, Magisk module gate, 120-second stabilization and stock restoration are unchanged. This is a new host, not a new device patch.
 
 ## Assets
 
-- `AYN_Thor_WiFi_Fix_1.0.0-rc.3-macos.2_macos_universal.zip` — universal app (arm64 + x86_64), ad-hoc signed.
-- `AYN_Thor_WiFi_Fix_1.0.0-rc.3-macos.2_macos_universal.dmg` — same app in a disk image.
+- `AYN_Thor_WiFi_Fix_1.0.0-rc.3-macos.3_macos_universal.zip` — universal app (arm64 + x86_64), ad-hoc signed.
+- `AYN_Thor_WiFi_Fix_1.0.0-rc.3-macos.3_macos_universal.dmg` — same app in a disk image.
 - `SHA256SUMS`.
 
 The V4.3 module is **not bundled**. The app can download the exact RC3 `Thor_V43.zip` and verify its SHA-256; you can also place it in Downloads yourself. Do not unpack or repack it.
@@ -27,20 +27,28 @@ Do not change security settings to bypass a failed check.
 - Window close and Cmd+Q are blocked during an operation or post-boot watch.
 - `caffeinate` keeps the Mac awake during device operations and post-boot watches; an idle app exits after 15 minutes without UI polling.
 - Universal binary; ad-hoc signature; no notarization in this build.
-- **Dependencies panel**: official Platform-Tools download for ADB, exact RC3 module download with SHA-256, dependency log, and a link/explanation for the Magisk 31.1 + root prerequisite. The app never installs Magisk, roots or flashes.
+- **Dependencies panel**: pinned official Platform-Tools 37.0.3 with SHA-256, staged extraction, `adb version` validation and atomic replacement (an existing install is kept on failure); exact RC3 module download with SHA-256; dependency log; and a link/explanation for the Magisk 31.1 + root prerequisite. The app never installs Magisk, roots or flashes.
 
 ## Validation
 
-Executed on 2026-11-30 with the reference Thor connected:
+Executed on 2026-11-30 and 2026-12-01 with the reference Thor connected:
 
 - Host build, universal `lipo`, bundle assembly, ad-hoc `codesign --verify`: PASS.
 - Native AppKit window, menus, page load, read-only Check action and dependency panel: PASS. Eight-language inventory: PASS in the simulated UI test.
-- Dependency download logic: PASS in unit tests with local fixtures (Platform-Tools ZIP extraction, module SHA-256 rejection); the live official endpoints are not re-downloaded by CI.
+- Dependency download logic: PASS in unit tests with local fixtures (pinned Platform-Tools ZIP SHA-256, staged `adb version` validation, existing-install preservation on bad SHA or validation failure, module SHA-256 rejection); the live official endpoints are not re-downloaded by CI.
 - ADB discovery and physical-device selection with an offline emulator present: PASS.
 - Device state on the maintainer's unit after manual setup: Magisk 31.1 active (`magisk -V` = 31100, `su` root), SELinux Permissive, no other Magisk modules/global scripts, exact stock Wi-Fi hashes, PCI `auto`, slot a. The app's Check/install flow was exercised manually; the permanent fix was installed and verified.
 - This is the maintainer's unit, not a new independent-device qualification. The dependency panel is host-side and does not change the device gates.
 - Android gate lifecycle Go tests require Linux root and GNU coreutils; they are skipped on macOS with an explicit reason. Syntax, hashes, receipts, ADB selection, logging, dependency downloads and simulated UI tests pass.
 - The Windows RC3 EXE is unchanged. The Windows cross-build is a compile check, not a device test.
+
+## Follow-up in .3
+
+- Platform-Tools is pinned to 37.0.3 with SHA-256 `df21339b9371fef9b19264404338dc686f59a88a1dce634b963da344909001d6`; the ZIP is verified before extraction, extraction is staged, `adb version` is validated, and the existing install is preserved until the atomic swap succeeds.
+- The macOS CI runner is `macos-15`; the retired `macos-13` label is no longer used.
+- `V1_RELEASE.md` and `AI_USER_SUPPORT.md` now describe the maintainer-unit macOS flow separately from independent qualification; the host matrix is aligned.
+- `CONTRIBUTORS.md` credits the macOS contributor and the AI assistance; the macOS contributions in the pull request are provided under the project's MIT license.
+- The Windows RC3 EXE and the Android module remain unchanged.
 
 ## Limits
 

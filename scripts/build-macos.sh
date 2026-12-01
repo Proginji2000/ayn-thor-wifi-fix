@@ -1,11 +1,11 @@
 #!/bin/sh
 # Build a universal, ad-hoc signed macOS .app, ZIP and DMG.
 # Usage: ./scripts/build-macos.sh
-#        VERSION=1.0.0-rc.3-macos.2 ./scripts/build-macos.sh
+#        VERSION=1.0.0-rc.3-macos.3 ./scripts/build-macos.sh
 set -eu
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-VERSION=${VERSION:-1.0.0-rc.3-macos.2}
+VERSION=${VERSION:-1.0.0-rc.3-macos.3}
 SHORT_VERSION=${SHORT_VERSION:-1.0.0}
 BUILD_NUMBER=${BUILD_NUMBER:-1}
 APP_NAME="AYN Thor Wi-Fi Fix"

@@ -13,15 +13,18 @@ import (
 	"testing"
 )
 
-func TestDownloadADBFrom(t *testing.T) {
+func adbZip(t *testing.T, withADB bool) ([]byte, string) {
+	t.Helper()
 	var buf bytes.Buffer
 	zw := zip.NewWriter(&buf)
-	adb, err := zw.Create("platform-tools/adb")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if _, err := adb.Write([]byte("#!/bin/sh\necho adb\n")); err != nil {
-		t.Fatal(err)
+	if withADB {
+		adb, err := zw.Create("platform-tools/adb")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := adb.Write([]byte("#!/bin/sh\necho adb\n")); err != nil {
+			t.Fatal(err)
+		}
 	}
 	other, err := zw.Create("platform-tools/other")
 	if err != nil {
@@ -33,12 +36,18 @@ func TestDownloadADBFrom(t *testing.T) {
 	if err := zw.Close(); err != nil {
 		t.Fatal(err)
 	}
+	sum := sha256.Sum256(buf.Bytes())
+	return buf.Bytes(), hex.EncodeToString(sum[:])
+}
+
+func TestDownloadADBFrom(t *testing.T) {
+	payload, expected := adbZip(t, true)
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Write(buf.Bytes())
+		w.Write(payload)
 	}))
 	defer srv.Close()
 	dir := t.TempDir()
-	got, err := downloadADBFrom(srv.URL, dir)
+	got, err := downloadADBFrom(srv.URL, expected, dir)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -51,6 +60,50 @@ func TestDownloadADBFrom(t *testing.T) {
 	}
 	if st.Mode().Perm() != 0755 {
 		t.Fatalf("mode %o", st.Mode().Perm())
+	}
+}
+
+func TestDownloadADBFromPreservesExistingOnBadSHA(t *testing.T) {
+	payload, _ := adbZip(t, true)
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Write(payload)
+	}))
+	defer srv.Close()
+	dir := t.TempDir()
+	oldADB := filepath.Join(dir, "platform-tools", "adb")
+	if err := os.MkdirAll(filepath.Dir(oldADB), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(oldADB, []byte("old"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := downloadADBFrom(srv.URL, strings.Repeat("0", 64), dir); err == nil {
+		t.Fatal("bad SHA accepted")
+	}
+	if b, err := os.ReadFile(oldADB); err != nil || string(b) != "old" {
+		t.Fatalf("existing adb was replaced: %q %v", b, err)
+	}
+}
+
+func TestDownloadADBFromPreservesExistingOnValidationFailure(t *testing.T) {
+	payload, expected := adbZip(t, false)
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Write(payload)
+	}))
+	defer srv.Close()
+	dir := t.TempDir()
+	oldADB := filepath.Join(dir, "platform-tools", "adb")
+	if err := os.MkdirAll(filepath.Dir(oldADB), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(oldADB, []byte("old"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := downloadADBFrom(srv.URL, expected, dir); err == nil {
+		t.Fatal("archive without adb accepted")
+	}
+	if b, err := os.ReadFile(oldADB); err != nil || string(b) != "old" {
+		t.Fatalf("existing adb was replaced: %q %v", b, err)
 	}
 }
 

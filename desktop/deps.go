@@ -9,12 +9,18 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"time"
 )
 
-const platformToolsURL = "https://dl.google.com/android/repository/platform-tools-latest-darwin.zip"
+// Pin the host tools. The versioned Google archive is immutable; verify the
+// ZIP before extraction and never replace a working install until the staged
+// adb has been validated.
+const platformToolsVersion = "37.0.3"
+const platformToolsURL = "https://dl.google.com/android/repository/platform-tools_r37.0.3-darwin.zip"
+const platformToolsSHA = "df21339b9371fef9b19264404338dc686f59a88a1dce634b963da344909001d6"
 const moduleURL = "https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/download/v1.0.0-rc.3/Thor_V43.zip"
 
 type depsStatus struct {
@@ -83,8 +89,8 @@ func (a *app) downloadADB() error {
 	if err != nil {
 		return err
 	}
-	a.addDepLog("Downloading the official Android Platform-Tools...")
-	adb, err := downloadADBFrom(platformToolsURL, dir)
+	a.addDepLog("Downloading pinned Platform-Tools " + platformToolsVersion + "...")
+	adb, err := downloadADBFrom(platformToolsURL, platformToolsSHA, dir)
 	if err != nil {
 		return err
 	}
@@ -158,7 +164,7 @@ func shaFile(path string) (string, error) {
 	return hex.EncodeToString(h.Sum(nil)), nil
 }
 
-func downloadADBFrom(url, dir string) (string, error) {
+func downloadADBFrom(url, expected, dir string) (string, error) {
 	if err := os.MkdirAll(dir, 0700); err != nil {
 		return "", err
 	}
@@ -167,22 +173,31 @@ func downloadADBFrom(url, dir string) (string, error) {
 		return "", err
 	}
 	defer os.Remove(zipPath)
+	h, err := shaFile(zipPath)
+	if err != nil {
+		return "", err
+	}
+	if !strings.EqualFold(h, expected) {
+		return "", fmt.Errorf("platform-tools SHA256 mismatch: got %s", h)
+	}
 	zr, err := zip.OpenReader(zipPath)
 	if err != nil {
 		return "", err
 	}
 	defer zr.Close()
-	dest := filepath.Join(dir, "platform-tools")
-	if err := os.RemoveAll(dest); err != nil {
+
+	stage, err := os.MkdirTemp(dir, ".platform-tools.new-")
+	if err != nil {
 		return "", err
 	}
+	defer os.RemoveAll(stage)
 	for _, f := range zr.File {
 		name := filepath.Clean(f.Name)
 		if !strings.HasPrefix(name, "platform-tools/") || name == "platform-tools/" {
 			continue
 		}
-		target := filepath.Join(dir, name)
-		if !strings.HasPrefix(target, dir+string(os.PathSeparator)) {
+		target := filepath.Join(stage, name)
+		if !strings.HasPrefix(target, stage+string(os.PathSeparator)) {
 			return "", fmt.Errorf("invalid archive path: %s", name)
 		}
 		if f.FileInfo().IsDir() {
@@ -219,11 +234,37 @@ func downloadADBFrom(url, dir string) (string, error) {
 			return "", err
 		}
 	}
-	adb := filepath.Join(dest, "adb")
-	if !regularFile(adb) {
+
+	stagedPlatform := filepath.Join(stage, "platform-tools")
+	stagedADB := filepath.Join(stagedPlatform, "adb")
+	if !regularFile(stagedADB) {
 		return "", fmt.Errorf("platform-tools archive has no adb")
 	}
-	return adb, nil
+	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+	out, err := exec.CommandContext(ctx, stagedADB, "version").CombinedOutput()
+	cancel()
+	if err != nil {
+		return "", fmt.Errorf("staged adb validation failed: %v: %s", err, out)
+	}
+
+	dest := filepath.Join(dir, "platform-tools")
+	old := ""
+	if _, err := os.Lstat(dest); err == nil {
+		old = fmt.Sprintf("%s.old-%d", dest, time.Now().UnixNano())
+		if err := os.Rename(dest, old); err != nil {
+			return "", err
+		}
+	}
+	if err := os.Rename(stagedPlatform, dest); err != nil {
+		if old != "" {
+			_ = os.Rename(old, dest)
+		}
+		return "", err
+	}
+	if old != "" {
+		_ = os.RemoveAll(old)
+	}
+	return filepath.Join(dest, "adb"), nil
 }
 
 func downloadModuleFrom(url, dest, expected string) error {

@@ -26,7 +26,7 @@ Outputs in `dist/`:
 Override the release label for the artifact names:
 
 ```sh
-VERSION=1.0.0-rc.3-macos.2 ./scripts/build-macos.sh
+VERSION=1.0.0-rc.3-macos.3 ./scripts/build-macos.sh
 ```
 
 The script runs `go test ./...` and, when Node is present, `node ui-test.js`.
@@ -67,7 +67,7 @@ This verifies the shared source, not a device qualification. The published RC3 E
 
 The app's **Dependencies** section can:
 
-- download the official Android Platform-Tools for macOS (`platform-tools-latest-darwin.zip`) into `~/Library/Application Support/AYN Thor Wi-Fi Fix/platform-tools`; the app prefers this adb, so Homebrew is not required;
+- download the pinned official Platform-Tools 37.0.3 (`platform-tools_r37.0.3-darwin.zip`, SHA-256 `df21339b9371fef9b19264404338dc686f59a88a1dce634b963da344909001d6`) into a staged directory under `~/Library/Application Support/AYN Thor Wi-Fi Fix`, verify the ZIP SHA-256, validate `adb version`, and atomically replace `platform-tools` only after validation; an existing working install is kept on any failure. The app prefers this adb, so Homebrew is not required;
 - download the exact RC3 `Thor_V43.zip` into `~/Downloads` and verify its SHA-256 before use;
 - link to official Magisk and state that Magisk 31.1 plus authorized root remain Thor-side prerequisites. The app never installs Magisk, roots, flashes or changes SELinux; those remain explicit user actions outside the app.
 
@@ -99,9 +99,10 @@ Do not commit certificates, profiles, passwords or API keys.
 
 - Host build: PASS on macOS 26/27, arm64; the universal binary contains x86_64 and arm64.
 - Native UI: PASS (AppKit window, menus, page, check action, dependency panel).
-- Dependency downloads: PASS in unit tests with local fixtures (Platform-Tools extraction, module SHA-256 rejection); the live official endpoints are not re-downloaded by CI.
+- CI: the macOS workflow runs on `macos-15` (the retired `macos-13` runner is no longer used).
+- Dependency downloads: PASS in unit tests with local fixtures (pinned Platform-Tools ZIP extraction, staged `adb version` validation, bad-SHA rejection, preservation of an existing install, module SHA-256 rejection); the live official endpoints are not re-downloaded by CI.
 - ADB detection and physical-device selection: PASS with the reference Thor connected alongside an offline emulator.
-- Device state on the maintainer's unit: Magisk 31.1 active, SELinux Permissive, no other Magisk modules/global scripts, exact stock Wi-Fi hashes and PCI auto. The app's Check/install flow was exercised manually after the device was brought to the reference state.
+- Device state on the maintainer's unit: Magisk 31.1 active, SELinux Permissive, no other Magisk modules/global scripts, exact stock Wi-Fi hashes and PCI auto. The app's Check/install/post-reboot flow was exercised manually after the device was brought to the reference state; this is maintainer-reported, not an independent qualification.
 - macOS install/removal and post-reboot verification: exercised on the maintainer's unit; this is not a new independent-device qualification. The app's dependency panel does not change the device gates.
 - Windows RC3 artifact: unchanged; the Windows cross-build is a compile check only.
 
