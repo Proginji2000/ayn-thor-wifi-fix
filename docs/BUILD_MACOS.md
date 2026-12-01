@@ -49,7 +49,7 @@ THOR_SERIAL=<serial> go test -tags manual -run TestLiveThorDiagnostic -v
 go test -tags manual -run TestPinnedPlatformToolsDownload -v
 ```
 
-`TestLiveThorDiagnostic` is read-only: it runs the app's diagnostic against the connected unit and accepts `ready` (clean stock, module absent) or `already_fixed` (installed and verified). `TestPinnedPlatformToolsDownload` downloads the pinned Platform-Tools archive into a temporary directory, verifies the SHA-256, extracts it atomically and runs the staged `adb version`; it never writes to the app support directory or the device.
+`TestLiveThorDiagnostic` is read-only: it runs the app's diagnostic against the connected unit and accepts `ready` (clean stock, module absent) or `already_fixed` (installed and verified). `TestPinnedPlatformToolsDownload` downloads the pinned Platform-Tools archive into a temporary directory, verifies the SHA-256, extracts it into a staging directory and runs the staged `adb version`; it never writes to the app support directory or the device.
 
 Windows compilation is checked without cgo:
 
@@ -76,7 +76,7 @@ This verifies the shared source, not a device qualification. The published RC3 E
 
 The app's **Dependencies** section can:
 
-- download the pinned official Platform-Tools 37.0.3 (`platform-tools_r37.0.3-darwin.zip`, SHA-256 `df21339b9371fef9b19264404338dc686f59a88a1dce634b963da344909001d6`) into a staged directory under `~/Library/Application Support/AYN Thor Wi-Fi Fix`, verify the ZIP SHA-256, validate `adb version`, and atomically replace `platform-tools` only after validation; an existing working install is kept on any failure. The app prefers this adb, so Homebrew is not required;
+- download the pinned official Platform-Tools 37.0.3 (`platform-tools_r37.0.3-darwin.zip`, SHA-256 `df21339b9371fef9b19264404338dc686f59a88a1dce634b963da344909001d6`) into a staged directory under `~/Library/Application Support/AYN Thor Wi-Fi Fix`, verify the ZIP SHA-256, validate `adb version`, and replace `platform-tools` only after validation, by two successive renames (not a global transaction); the previous install is restored if the second rename fails. The app prefers this adb, so Homebrew is not required;
 - download the exact RC3 `Thor_V43.zip` into `~/Downloads` and verify its SHA-256 before use;
 - link to official Magisk and state that Magisk 31.1 plus authorized root remain Thor-side prerequisites. The app never installs Magisk, roots, flashes or changes SELinux; those remain explicit user actions outside the app.
 
@@ -110,10 +110,10 @@ Do not commit certificates, profiles, passwords or API keys.
 - Native UI: PASS (AppKit window, menus, page, check action, dependency panel).
 - CI: the macOS workflow runs on `macos-15-intel` (macOS 15 Intel; avoids the constrained arm64 hosted-runner queue). The retired `macos-13` label is no longer used.
 - Dependency downloads: PASS in unit tests with local fixtures (pinned Platform-Tools ZIP extraction, staged `adb version` validation, bad-SHA rejection, preservation of an existing install, module SHA-256 rejection); the live official endpoints are not re-downloaded by CI.
-- Manual integration tests: pinned Platform-Tools 37.0.3 download/SHA/staged `adb version` PASS; read-only Thor diagnostic on the connected maintainer unit PASS (state `ready`, clean stock, module absent; no writes).
+- Manual integration tests: pinned Platform-Tools 37.0.3 download/SHA/staged `adb version` PASS; read-only Thor diagnostic on the macOS contributor's connected unit PASS (state `ready`, clean stock, module absent; no writes).
 - ADB detection and physical-device selection: PASS with the reference Thor connected alongside an offline emulator.
-- Device state on the maintainer's unit: Magisk 31.1 active, SELinux Permissive, no other Magisk modules/global scripts, exact stock Wi-Fi hashes and PCI auto. The app's Check/install/post-reboot flow was exercised manually after the device was brought to the reference state; this is maintainer-reported, not an independent qualification.
-- macOS install/removal and post-reboot verification: exercised on the maintainer's unit; this is not a new independent-device qualification. The app's dependency panel does not change the device gates.
+- Device state on the macOS contributor's unit: Magisk 31.1 active, SELinux Permissive, no other Magisk modules/global scripts, exact stock Wi-Fi hashes and PCI auto. The app's Check/install/post-reboot flow was exercised manually after the device was brought to the reference state; this is contributor-reported, not an independent qualification.
+- macOS install/removal and post-reboot verification: exercised on the macOS contributor's unit; this is not a new independent-device qualification. The app's dependency panel does not change the device gates.
 - Windows RC3 artifact: unchanged; the Windows cross-build is a compile check only.
 
 Do not claim macOS device installation or recovery qualification without executing the full read-only gate and the authorized installation/removal path on the reference configuration.

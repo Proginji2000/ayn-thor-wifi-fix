@@ -23,19 +23,19 @@
       "ui": "PASS",
       "build": "PASS",
       "adb_detection": "PASS",
-      "read_only_gate": "PASS_REPORTED_MAINTAINER_UNIT",
+      "read_only_gate": "PASS_REPORTED_CONTRIBUTOR_UNIT",
       "blocker": null,
-      "install_remove": "EXERCISED_MAINTAINER_UNIT",
-      "post_reboot_verification": "EXERCISED_MAINTAINER_UNIT",
+      "install_remove": "EXERCISED_CONTRIBUTOR_UNIT",
+      "post_reboot_verification": "EXERCISED_CONTRIBUTOR_UNIT",
       "independent_qualification": "OUTSTANDING",
       "dependencies": {
-        "adb": "pinned official Platform-Tools 37.0.3 with SHA-256 verification; staged extraction, adb validation and atomic replacement; existing install preserved on failure",
+        "adb": "pinned official Platform-Tools 37.0.3 with SHA-256 verification; staged extraction, adb validation, then replacement by two successive renames (not a global transaction; previous install restored if the second rename fails)",
         "module": "downloads the exact RC3 Thor_V43.zip with SHA-256 verification",
         "magisk": "guidance/link only; never installs Magisk, roots or flashes"
       },
       "notes": [
         "Native AppKit/WKWebView host; same Android scripts and gates.",
-        "Maintainer-unit Check/install/post-reboot flow was exercised after manual Magisk 31.1/root, SELinux Permissive and clean module state; maintainer-reported, not an independent qualification.",
+        "Contributor-unit Check/install/post-reboot flow was exercised after manual Magisk 31.1/root, SELinux Permissive and clean module state; contributor-reported, not an independent qualification.",
         "Dependency downloads are host-side; Magisk/root is not automated.",
         "Android gate lifecycle Go tests require Linux root and GNU coreutils and are skipped on macOS.",
         "Ad-hoc signed and not notarized."

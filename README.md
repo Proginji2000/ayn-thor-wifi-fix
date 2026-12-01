@@ -10,7 +10,7 @@ Independent project addressing the intermittent Android Wi-Fi scanner stall. Ins
 - [Release v1.0.0-rc.3](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/tag/v1.0.0-rc.3) — EXE, application ZIP, module, checksums and third-party notices.
 - [Windows EXE](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/download/v1.0.0-rc.3/AYN_Thor_WiFi_Fix_v1.0.0-rc.3.exe)
 - [Thor_V43.zip](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/download/v1.0.0-rc.3/Thor_V43.zip) — required exact module; do not unpack or repack.
-- **macOS (native, universal)**: build with `./scripts/build-macos.sh`; see [macOS build](docs/BUILD_MACOS.md). The app is ad-hoc signed and not notarized. Its **Dependencies** panel can download the pinned official Platform-Tools 37.0.3 for ADB (SHA-256 verified, staged and atomically replaced) and the exact `Thor_V43.zip` (SHA-256 checked).
+- **macOS (native, universal)**: build with `./scripts/build-macos.sh`; see [macOS build](docs/BUILD_MACOS.md). The app is ad-hoc signed and not notarized. Its **Dependencies** panel can download the pinned official Platform-Tools 37.0.3 for ADB (SHA-256 verified, staged, then replaced by two successive renames) and the exact `Thor_V43.zip` (SHA-256 checked).
 - [Installation and restoration guide](docs/community/en.md)
 
 The application ZIP does not embed the separate module. The Windows EXE is unsigned; the macOS app is ad-hoc signed and not notarized. See [release notes](docs/RELEASE_NOTES_RC3.md) for the Windows checksums and requirements.
@@ -20,7 +20,7 @@ Only one AYN Thor was qualified: `Thor_V1.0.0.377_20260206_165408_user`, kalama,
 
 **Host platforms:** Windows x64 (RC3) and macOS 12+ (universal native app, Apple Silicon and Intel). The macOS host keeps the same device-side scripts and gates.
 - Guided ADB, USB, firmware and archive checks.
-- Dependencies panel: pinned official ADB/Platform-Tools 37.0.3 (SHA-256, staged/atomic) and module download with SHA-256; Magisk/root guidance only (no flash/root).
+- Dependencies panel: pinned official ADB/Platform-Tools 37.0.3 (SHA-256, staged, replaced by renames) and module download with SHA-256; Magisk/root guidance only (no flash/root).
 - Permanent correction and Wi-Fi stock restoration.
 - Bounded 120-second post-boot stabilization and final read-only verification.
 - Logs: `logs/session-*/` beside the Windows EXE; `~/Library/Logs/AYN Thor Wi-Fi Fix/session-*/` for the macOS app.
