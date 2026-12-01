@@ -42,6 +42,15 @@ node ui-test.js
 
 The Android gate lifecycle tests execute the device shell scripts against a Linux-root-owned fixture with GNU `stat`/`mv`; they are skipped on macOS with an explicit reason. Script syntax, embedded hashes, receipt parsing, ADB selection, logging, UI state and locale inventories still run. On Linux, run the lifecycle suite as root in a container with GNU coreutils.
 
+Manual integration tests are behind the `manual` build tag and are not run in CI:
+
+```sh
+THOR_SERIAL=<serial> go test -tags manual -run TestLiveThorDiagnostic -v
+go test -tags manual -run TestPinnedPlatformToolsDownload -v
+```
+
+`TestLiveThorDiagnostic` is read-only: it runs the app's diagnostic against the connected unit and accepts `ready` (clean stock, module absent) or `already_fixed` (installed and verified). `TestPinnedPlatformToolsDownload` downloads the pinned Platform-Tools archive into a temporary directory, verifies the SHA-256, extracts it atomically and runs the staged `adb version`; it never writes to the app support directory or the device.
+
 Windows compilation is checked without cgo:
 
 ```sh
@@ -101,6 +110,7 @@ Do not commit certificates, profiles, passwords or API keys.
 - Native UI: PASS (AppKit window, menus, page, check action, dependency panel).
 - CI: the macOS workflow runs on `macos-15` (the retired `macos-13` runner is no longer used).
 - Dependency downloads: PASS in unit tests with local fixtures (pinned Platform-Tools ZIP extraction, staged `adb version` validation, bad-SHA rejection, preservation of an existing install, module SHA-256 rejection); the live official endpoints are not re-downloaded by CI.
+- Manual integration tests: pinned Platform-Tools 37.0.3 download/SHA/staged `adb version` PASS; read-only Thor diagnostic on the connected maintainer unit PASS (state `ready`, clean stock, module absent; no writes).
 - ADB detection and physical-device selection: PASS with the reference Thor connected alongside an offline emulator.
 - Device state on the maintainer's unit: Magisk 31.1 active, SELinux Permissive, no other Magisk modules/global scripts, exact stock Wi-Fi hashes and PCI auto. The app's Check/install/post-reboot flow was exercised manually after the device was brought to the reference state; this is maintainer-reported, not an independent qualification.
 - macOS install/removal and post-reboot verification: exercised on the maintainer's unit; this is not a new independent-device qualification. The app's dependency panel does not change the device gates.

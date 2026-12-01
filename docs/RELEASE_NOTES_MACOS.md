@@ -36,6 +36,7 @@ Executed on 2026-11-30 and 2026-12-01 with the reference Thor connected:
 - Host build, universal `lipo`, bundle assembly, ad-hoc `codesign --verify`: PASS.
 - Native AppKit window, menus, page load, read-only Check action and dependency panel: PASS. Eight-language inventory: PASS in the simulated UI test.
 - Dependency download logic: PASS in unit tests with local fixtures (pinned Platform-Tools ZIP SHA-256, staged `adb version` validation, existing-install preservation on bad SHA or validation failure, module SHA-256 rejection); the live official endpoints are not re-downloaded by CI.
+- Manual integration tests: pinned Platform-Tools download/validation PASS; read-only Thor diagnostic PASS on the connected maintainer unit (`ready`, clean stock, module absent; no writes).
 - ADB discovery and physical-device selection with an offline emulator present: PASS.
 - Device state on the maintainer's unit after manual setup: Magisk 31.1 active (`magisk -V` = 31100, `su` root), SELinux Permissive, no other Magisk modules/global scripts, exact stock Wi-Fi hashes, PCI `auto`, slot a. The app's Check/install flow was exercised manually; the permanent fix was installed and verified.
 - This is the maintainer's unit, not a new independent-device qualification. The dependency panel is host-side and does not change the device gates.
@@ -48,6 +49,7 @@ Executed on 2026-11-30 and 2026-12-01 with the reference Thor connected:
 - The macOS CI runner is `macos-15`; the retired `macos-13` label is no longer used.
 - `V1_RELEASE.md` and `AI_USER_SUPPORT.md` now describe the maintainer-unit macOS flow separately from independent qualification; the host matrix is aligned.
 - `CONTRIBUTORS.md` credits the macOS contributor and the AI assistance; the macOS contributions in the pull request are provided under the project's MIT license.
+- Manual integration tests (behind the `manual` build tag): pinned Platform-Tools 37.0.3 download/SHA/staged `adb version` PASS; read-only Thor diagnostic on the connected maintainer unit PASS (`ready`, clean stock, module absent; no writes).
 - The Windows RC3 EXE and the Android module remain unchanged.
 
 ## Limits
