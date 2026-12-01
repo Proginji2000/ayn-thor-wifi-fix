@@ -1,7 +1,12 @@
-# V1 release status — 2026-11-28
+# V1 release status — 2026-12-01
 
 ## Current status (authoritative)
-**Public prerelease v1.0.0-rc.3 available. Owner reference-device functional acceptance: PASS. Broader qualification and third-party rights: incomplete.**
+**Windows RC3 and macOS RC3-macos.3 public prereleases available. Host-port delivery complete; maintenance only unless a material defect is demonstrated. Owner reference-device functional acceptance: PASS. Broader qualification and third-party rights: incomplete.**
+
+- [Official macOS prerelease](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/tag/v1.0.0-rc.3-macos.3) — ZIP, DMG and SHA256SUMS; source/tag `c1243f11d44c45101baeccf74dba2844d0c9717e`, [official CI](https://github.com/Proginji2000/ayn-thor-wifi-fix/actions/runs/46716375697) PASS. Published asset digests verified against the qualified packages. Native physical testing is contributor-reported; independent qualification remains outstanding. No new device correction; existing Windows RC3 and V4.3 assets unchanged.
+- macOS ZIP SHA-256: `34ad2fc9da5da75f7fef553817df184b83d9949e32791bc982b1b3fa95f0317b`.
+- macOS DMG SHA-256: `c9cedaf3594798398ebdf0b122331cdbfaf57a07464a466dbbd0a7c536f815e9`.
+- macOS SHA256SUMS SHA-256: `01e1fc78430d06b93a4b2ac2d9200ca44c0a4718db84cd3b88acd5b56279c509`.
 
 - [Download release](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/tag/v1.0.0-rc.3) — seven assets, including the separately required Thor_V43.zip, verified via GitHub API.
 - [Release notes and published checksums](RELEASE_NOTES_RC3.md) · [English guide](community/en.md) · [French guide](community/fr.md) · [License scope](LICENSE_SCOPE.md).

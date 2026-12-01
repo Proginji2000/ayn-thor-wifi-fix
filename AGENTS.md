@@ -6,6 +6,7 @@ Goal: reproducible, maintainable, reversible correction of the stock Wi-Fi scann
 For installation, diagnosis or restoration requests from community users, follow [docs/AI_USER_SUPPORT.md](docs/AI_USER_SUPPORT.md) and the current user guide. These support instructions are separate from the developer workflow below. Do not rebuild the patch, use historical experiments, change security settings or expand compatibility to help a user pass a check. Guide only the published RC3 workflow; stop on mismatches or missing recovery readiness.
 
 ## Current scope
+The native macOS port is delivered as [v1.0.0-rc.3-macos.3](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/tag/v1.0.0-rc.3-macos.3) (source `c1243f11d44c45101baeccf74dba2844d0c9717e`; [official CI](https://github.com/Proginji2000/ayn-thor-wifi-fix/actions/runs/46716375697) PASS). Use the published host-specific downloads; no end-user rebuild. Host-port delivery is complete; independent physical qualification and recovery remain outstanding. Maintenance only for demonstrated defects or changed inputs.
 RC3 public prerelease (including exact V4.3 module) published; reference-device functional acceptance PASS. No new device tests or code changes without a material defect. Manual Edition is historical. Independent recovery, other configurations, local generation and third-party rights remain incomplete. See docs/V1_RELEASE.md for authoritative status; historical sections are evidence only. Keep qualified EXE/module bytes unchanged.
 
 ## macOS native port (2026-11-30)

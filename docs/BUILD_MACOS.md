@@ -2,6 +2,9 @@
 
 The `desktop/` tree builds the existing Windows executable and a native, universal macOS application from one source. The macOS host uses AppKit and WKWebView; the Go process still serves the existing eight-language UI over a loopback HTTP server with a random token and runs the same Android scripts and gates. The V4.3 module is never bundled.
 
+## Published application
+Users do not need to build the app. Download the [official macOS prerelease](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/tag/v1.0.0-rc.3-macos.3) (ZIP or DMG), verify SHA256SUMS and read [release notes](RELEASE_NOTES_MACOS.md) and [user guide](community/en.md). The requirements below are for developers building from source. Official CI: [run 46716375697](https://github.com/Proginji2000/ayn-thor-wifi-fix/actions/runs/46716375697). Independent physical qualification remains outstanding.
+
 ## Requirements
 
 - macOS 12 or later (Apple Silicon or Intel).

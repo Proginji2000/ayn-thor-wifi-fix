@@ -2,6 +2,12 @@
 
 Native macOS host port of AYN Thor Wi-Fi Fix. The device-side correction, Magisk module gate, 120-second stabilization and stock restoration are unchanged. This is a new host, not a new device patch.
 
+## Published release and provenance
+- [Official prerelease](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/tag/v1.0.0-rc.3-macos.3).
+- Source/tag: `c1243f11d44c45101baeccf74dba2844d0c9717e`; [official CI](https://github.com/Proginji2000/ayn-thor-wifi-fix/actions/runs/46716375697) PASS.
+- ZIP/DMG integrity and static inspection PASS; published asset digests match the qualified values. Independent physical qualification remains outstanding.
+- SHA-256 values and the unchanged Windows RC3 reference are recorded in [V1 release status](V1_RELEASE.md).
+
 ## Assets
 
 - `AYN_Thor_WiFi_Fix_1.0.0-rc.3-macos.3_macos_universal.zip` — universal app (arm64 + x86_64), ad-hoc signed.
@@ -31,7 +37,7 @@ Do not change security settings to bypass a failed check.
 
 ## Validation
 
-Executed on 2026-11-30 and 2026-12-01 with the reference Thor connected:
+Contributor-reported tests on 2026-11-30 and 2026-12-01:
 
 - Host build, universal `lipo`, bundle assembly, ad-hoc `codesign --verify`: PASS.
 - Full local suite on 2026-12-01: `go test ./... -count=1`, `go vet ./...`, `node ui-test.js`, Windows amd64 cross-build, universal arm64/x86_64 build, `codesign --verify` and ZIP/DMG checksums PASS.

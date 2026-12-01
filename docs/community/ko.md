@@ -4,7 +4,7 @@
 
 **공개 프리릴리스 v1.0.0-rc.3 — 기준 기기 한 대에서 검증.** [다운로드](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/tag/v1.0.0-rc.3).
 
-**macOS 12+:** `desktop/` 트리에서 네이티브 유니버설 앱을 사용할 수 있습니다. macOS에서는 USB 드라이버가 필요 없습니다. `brew install --cask android-platform-tools` 또는 공식 Platform-Tools로 `adb`를 설치하세요. [macOS 빌드](../BUILD_MACOS.md) 참조.
+**macOS 12+:** [공식 유니버설 프리릴리스](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/tag/v1.0.0-rc.3-macos.3) (ZIP 또는 DMG, Apple Silicon/Intel)를 다운로드하고 SHA256SUMS와 [macOS 릴리스 노트](../RELEASE_NOTES_MACOS.md)를 확인하세요. 빌드나 USB 드라이버는 필요 없습니다. 앱은 ad-hoc 서명되었으며 공증되지 않았습니다. 종속성 패널에서 검증된 Platform-Tools와 별도 모듈을 제공합니다. 실기기 시험은 기여자의 보고이며 독립적인 검증은 아직 완료되지 않았습니다. 아래 Windows 단계는 EXE용입니다. Mac에서는 네이티브 앱, 동일한 호환성 검사 및 안내를 따르고 실패하면 중단하세요. 로그: `~/Library/Logs/AYN Thor Wi-Fi Fix/session-*/`.
 
 ## 사전 조건
 데이터를 백업하고 독립적인 복구 수단을 확보하십시오. `Thor_V1.0.0.377_20260206_165408_user`, kalama, Android 13/API 33, 슬롯 a, Windows x64, 기존 Magisk 31.1 및 승인된 ADB root, 잠금 해제 부팅 상태(orange), SELinux Permissive, 다른 Magisk 모듈/전역 스크립트가 없는 환경만 검증되었습니다. 다른 기기, 펌웨어, 슬롯 및 OTA는 미검증입니다. 거부를 우회하기 위해 보안 설정을 바꾸지 마십시오. 초기 루팅, 플래싱, 실제 부팅 실패 복구는 범위 밖입니다.
