@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "updated": "2026-12-01",
+  "device_scope": {
+    "firmware": "Thor_V1.0.0.377_20260206_165408_user",
+    "device": "kalama",
+    "android_api": 33,
+    "slot": "a",
+    "magisk": "31.1",
+    "authorized_adb_root": true
+  },
+  "hosts": {
+    "windows_x64": {
+      "status": "QUALIFIED",
+      "artifact": "RC3 EXE (unchanged)",
+      "scope": "Original reference-device qualification. No new device test in this port.",
+      "install_remove": "QUALIFIED (RC2/RC3 owner records)"
+    },
+    "macos_universal": {
+      "status": "PARTIAL",
+      "minimum_version": "12.0",
+      "architectures": ["arm64", "x86_64"],
+      "ui": "PASS",
+      "build": "PASS",
+      "adb_detection": "PASS",
+      "read_only_gate": "PASS_REPORTED_MAINTAINER_UNIT",
+      "blocker": null,
+      "install_remove": "EXERCISED_MAINTAINER_UNIT",
+      "post_reboot_verification": "EXERCISED_MAINTAINER_UNIT",
+      "independent_qualification": "OUTSTANDING",
+      "dependencies": {
+        "adb": "pinned official Platform-Tools 37.0.3 with SHA-256 verification; staged extraction, adb validation and atomic replacement; existing install preserved on failure",
+        "module": "downloads the exact RC3 Thor_V43.zip with SHA-256 verification",
+        "magisk": "guidance/link only; never installs Magisk, roots or flashes"
+      },
+      "notes": [
+        "Native AppKit/WKWebView host; same Android scripts and gates.",
+        "Maintainer-unit Check/install/post-reboot flow was exercised after manual Magisk 31.1/root, SELinux Permissive and clean module state; maintainer-reported, not an independent qualification.",
+        "Dependency downloads are host-side; Magisk/root is not automated.",
+        "Android gate lifecycle Go tests require Linux root and GNU coreutils and are skipped on macOS.",
+        "Ad-hoc signed and not notarized."
+      ]
+    }
+  }
+}

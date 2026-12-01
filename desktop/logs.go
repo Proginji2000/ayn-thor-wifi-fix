@@ -9,6 +9,8 @@ import (
 )
 
 // Resolve the executable, never the current working directory or user profile.
+// A signed .app bundle is not a writable data directory, so the native macOS
+// build keeps its portable sessions under ~/Library/Logs instead.
 func localLogRoot() (string, error) {
 	exe, err := os.Executable()
 	if err != nil {
@@ -18,7 +20,20 @@ func localLogRoot() (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return logRootFor(filepath.Dir(exe))
+	dir := filepath.Dir(exe)
+	if runtime.GOOS == "darwin" && isAppBundle(dir) {
+		home, err := os.UserHomeDir()
+		if err != nil {
+			return "", err
+		}
+		return ensureLogRoot(filepath.Join(home, "Library", "Logs", "AYN Thor Wi-Fi Fix"))
+	}
+	return logRootFor(dir)
+}
+
+func isAppBundle(exeDir string) bool {
+	p := filepath.ToSlash(filepath.Clean(exeDir))
+	return strings.Contains(p, ".app/Contents/MacOS")
 }
 
 func realLogDir(path string) error {
@@ -33,25 +48,29 @@ func realLogDir(path string) error {
 	if err != nil {
 		return err
 	}
-	same := filepath.Clean(resolved) == filepath.Clean(path)
-	if runtime.GOOS == "windows" {
-		same = strings.EqualFold(filepath.Clean(resolved), filepath.Clean(path))
+	original, err := os.Stat(path)
+	if err != nil {
+		return err
 	}
-	if !same {
+	target, err := os.Stat(resolved)
+	if err != nil {
+		return err
+	}
+	// SameFile handles macOS case-insensitive volumes and redirected parents.
+	if !os.SameFile(original, target) {
 		return fmt.Errorf("redirected log directory: %s", path)
 	}
 	return nil
 }
 
-func logRootFor(dir string) (string, error) {
-	root := filepath.Join(dir, "logs")
+func ensureLogRoot(root string) (string, error) {
 	if err := os.Mkdir(root, 0700); err != nil && !os.IsExist(err) {
 		return "", err
 	}
 	if err := realLogDir(root); err != nil {
 		return "", err
 	}
-	// Confirm the executable directory is writable before opening the UI.
+	// Confirm the directory is writable before opening the UI.
 	probe, err := os.CreateTemp(root, ".write-test-")
 	if err != nil {
 		return "", err
@@ -64,6 +83,10 @@ func logRootFor(dir string) (string, error) {
 		return "", err
 	}
 	return root, nil
+}
+
+func logRootFor(dir string) (string, error) {
+	return ensureLogRoot(filepath.Join(dir, "logs"))
 }
 
 func newLogSession(root string) (string, error) {

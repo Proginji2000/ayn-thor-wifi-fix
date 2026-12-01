@@ -14,3 +14,9 @@ Thor_V43.zip
 AYN_Thor_WiFi_Fix*.zip
 AYN_Thor_WiFi_Fix*.exe
 *.7z
+
+# Native macOS build outputs
+build/
+dist/
+.DS_Store
+*.dmg

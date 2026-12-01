@@ -1,0 +1,47 @@
+name: macOS
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: desktop/go.mod
+          cache: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Go tests and vet
+        working-directory: desktop
+        run: |
+          go test ./...
+          go vet ./...
+
+      - name: Simulated UI test
+        working-directory: desktop
+        run: node ui-test.js
+
+      - name: Build universal app, ZIP and DMG
+        run: ./scripts/build-macos.sh
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ayn-thor-wifi-fix-macos-universal
+          path: |
+            dist/*.zip
+            dist/*.dmg
+            dist/SHA256SUMS
+          if-no-files-found: error

@@ -16,6 +16,14 @@ AI assistance does not replace execution evidence. The maintainer performed the 
 
 GitHub's automatically generated Contributors panel is based on commit history, not a complete record of tools or assistance. These credits do not alter existing commit authorship or imply endorsement by OpenAI or Anthropic.
 
+## macOS port
+
+- **[izdat-sl4w](https://github.com/izdat-sl4w)** — native macOS host (AppKit/WKWebView), universal packaging, dependency panel, macOS CI and build documentation, local build and physical-device testing on the maintainer's unit. The macOS-port contributions in [pull request #5](https://github.com/Proginji2000/ayn-thor-wifi-fix/pull/5) are provided under the project's MIT license.
+
+### AI assistance for the macOS port
+
+- **DeepSeek V4.1 Flash via OpenCode** — assisted implementation, tests, documentation and review follow-up for the macOS port. As with the other AI credits, this is a role credit, not an independent qualification.
+
 ## Upstream and third-party acknowledgments
 
 See [third-party notices](docs/THOR_V43_THIRD_PARTY_NOTICES.md) and [license scope](docs/LICENSE_SCOPE.md) for AOSP, firmware suppliers, Qualcomm and Magisk. The historical recovery project [JoelMomo/AYN-Thor-WiFi-Recovery](https://github.com/JoelMomo/AYN-Thor-WiFi-Recovery) is acknowledged as a reference, not as a contributor to this repository. AI-development credits are separate from third-party licenses and permissions.

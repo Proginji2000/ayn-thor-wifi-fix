@@ -5,9 +5,10 @@
 
 - [Download release](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/tag/v1.0.0-rc.3) — seven assets, including the separately required Thor_V43.zip, verified via GitHub API.
 - [Release notes and published checksums](RELEASE_NOTES_RC3.md) · [English guide](community/en.md) · [French guide](community/fr.md) · [License scope](LICENSE_SCOPE.md).
+- Native macOS host (v1.0.0-rc.3-macos.3): host build, native UI, pinned dependency downloads and physical-device ADB selection PASS. On the maintainer's unit, the device was manually brought to the reference state (Magisk 31.1/root, SELinux Permissive, no other Magisk modules/global scripts); the app's read-only Check, permanent install and post-reboot verification were exercised and the permanent fix was verified. This is **maintainer-reported**, not an independent-device qualification; the Windows RC3 EXE remains the qualified Windows artifact. See [macOS build](BUILD_MACOS.md), [macOS release notes](RELEASE_NOTES_MACOS.md) and [host matrix](../compatibility/host-platforms.json).
 - Exact reference firmware `Thor_V1.0.0.377_20260206_165408_user`, slot a, existing Magisk 31.1, authorized ADB root, unlocked boot state orange, SELinux Permissive, no other modules/global scripts. No other device qualified.
 - RC2 installation and persistence supported by supplied logs; RC3 stabilization accepted by owner, raw RC3 logs not supplied. Do not repeat the same physical tests without changed inputs.
-- Windows sources committed at 1e41915; EXE and module unchanged. GitHub asset metadata SHA-256 matches the qualified EXE and module. The qualified distribution ZIP has its own distinct digest listed in the release notes.
+- Windows sources committed at 1e41915; EXE and module unchanged. GitHub asset metadata SHA-256 matches the qualified EXE and module. The qualified distribution ZIP has its own distinct digest listed in the release notes. The `windows/` tree is now `desktop/` and builds both the Windows EXE and the native macOS app; the RC3 EXE asset is not rebuilt or replaced.
 - Module published by maintainer with Apache-2.0 text and third-party attribution. Exact vendor rights remain unverified. No claim of legal clearance. Independent-device qualification, real boot-failure recovery, battery/extended-use tests, public local generation and native translation review remain outstanding.
 - Do not bypass compatibility checks, combine editions, flash boot partitions or alter security settings. Keep logs private unless redacted.
 
@@ -28,11 +29,13 @@ Owner v0.4 acceptance: PASS (reported). V1 candidate: local automated tests PASS
 3. Exact supported build: Thor_V1.0.0.377_20260206_165408_user, slot a; [Magisk](https://github.com/topjohnwu/Magisk/releases) 31.1 already installed and ADB root authorized. No additional Magisk modules or global scripts. Do not root, unlock or weaken security solely to bypass a failed gate. Initial rooting and real boot-failure recovery are outside the qualified scope.
 4. Supply the exact privately prepared Thor_V43.zip in Downloads, or select its path in advanced options. The installer verifies its SHA-256. No download or redistribution of proprietary payload is offered; a repeatable end-to-end local generation path remains a public release gate.
 5. Run diagnostics. Stop on incompatibility. After confirmed installation/removal preparation, reboot normally, leave the installer running and allow automatic post-boot verification. Restore Wi-Fi means removing the fix, not undoing root or restoring partitions.
+6. On macOS 12+, use the native app from the `desktop/` tree. Its Dependencies panel installs the pinned official Platform-Tools 37.0.3 (SHA-256 verified) and downloads the exact `Thor_V43.zip`; Magisk 31.1/root remains a device-side prerequisite and the app does not root, flash or change security settings. The maintainer-unit flow is reported above; independent qualification is outstanding.
 
 ## Logs
-Technical logs reside in `logs/session-*/` beside the executable in RC2 (RC1 used the user profile). Review/redact device IDs, network data and paths before sharing; no raw logs in Git.
+Technical logs reside in `logs/session-*/` beside the executable in RC2 (RC1 used the user profile); the native macOS app uses `~/Library/Logs/AYN Thor Wi-Fi Fix/session-*/`. Review/redact device IDs, network data and paths before sharing; no raw logs in Git.
 
 ## Release gates
+- macOS host: keep the maintainer-reported device flow separate from independent qualification; the dependency panel is host-side only. Do not claim independent macOS device, recovery or post-reboot qualification.
 - Test V1 contextual help, failure states and log path on Windows with the reference Thor; no repeat installation is needed for UI-only checks if core source remains identical.
 - Publish source and checksummed unsigned Windows executable only after review. Do not publish Thor_V43.zip or derived firmware binaries without permission. Provide qualified local generator before claiming standalone availability.
 - Preserve historical evidence; retain unqualified battery, extended use, independent device, recovery and translation limitations. New help is French/English with English fallback for other UI locales.

@@ -4,6 +4,8 @@
 
 **Public prerelease v1.0.0-rc.3 — tested on one reference console.** [Download](https://github.com/Proginji2000/ayn-thor-wifi-fix/releases/tag/v1.0.0-rc.3).
 
+**macOS 12+:** a native universal app is available from the `desktop/` tree. On macOS no USB driver is required; install `adb` with `brew install --cask android-platform-tools` or the official Platform-Tools. See [macOS build](../BUILD_MACOS.md).
+
 ## Before starting
 Back up your data and ensure an independent recovery path. Only firmware `Thor_V1.0.0.377_20260206_165408_user`, kalama, Android 13/API 33, slot a, Windows x64, existing Magisk 31.1 with authorized ADB root, unlocked boot state (orange), SELinux Permissive and no other Magisk modules/global scripts were tested. Other devices, builds, slots and OTA updates are not qualified. Do not change security settings to bypass a refusal. Rooting, flashing and actual failed-boot recovery are outside this guide.
 
