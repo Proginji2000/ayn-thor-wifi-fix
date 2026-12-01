@@ -34,6 +34,7 @@ Do not change security settings to bypass a failed check.
 Executed on 2026-11-30 and 2026-12-01 with the reference Thor connected:
 
 - Host build, universal `lipo`, bundle assembly, ad-hoc `codesign --verify`: PASS.
+- Full local suite on 2026-12-01: `go test ./... -count=1`, `go vet ./...`, `node ui-test.js`, Windows amd64 cross-build, universal arm64/x86_64 build, `codesign --verify` and ZIP/DMG checksums PASS.
 - Native AppKit window, menus, page load, read-only Check action and dependency panel: PASS. Eight-language inventory: PASS in the simulated UI test.
 - Dependency download logic: PASS in unit tests with local fixtures (pinned Platform-Tools ZIP SHA-256, staged `adb version` validation, existing-install preservation on bad SHA or validation failure, module SHA-256 rejection); the live official endpoints are not re-downloaded by CI.
 - Manual integration tests: pinned Platform-Tools download/validation PASS; read-only Thor diagnostic PASS on the connected maintainer unit (`ready`, clean stock, module absent; no writes).
