@@ -108,7 +108,7 @@ Do not commit certificates, profiles, passwords or API keys.
 
 - Host build: PASS on macOS 26/27, arm64; the universal binary contains x86_64 and arm64.
 - Native UI: PASS (AppKit window, menus, page, check action, dependency panel).
-- CI: the macOS workflow runs on `macos-15` (the retired `macos-13` runner is no longer used).
+- CI: the macOS workflow runs on `macos-15-intel` (macOS 15 Intel; avoids the constrained arm64 hosted-runner queue). The retired `macos-13` label is no longer used.
 - Dependency downloads: PASS in unit tests with local fixtures (pinned Platform-Tools ZIP extraction, staged `adb version` validation, bad-SHA rejection, preservation of an existing install, module SHA-256 rejection); the live official endpoints are not re-downloaded by CI.
 - Manual integration tests: pinned Platform-Tools 37.0.3 download/SHA/staged `adb version` PASS; read-only Thor diagnostic on the connected maintainer unit PASS (state `ready`, clean stock, module absent; no writes).
 - ADB detection and physical-device selection: PASS with the reference Thor connected alongside an offline emulator.

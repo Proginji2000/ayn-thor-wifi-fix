@@ -47,7 +47,7 @@ Executed on 2026-11-30 and 2026-12-01 with the reference Thor connected:
 ## Follow-up in .3
 
 - Platform-Tools is pinned to 37.0.3 with SHA-256 `df21339b9371fef9b19264404338dc686f59a88a1dce634b963da344909001d6`; the ZIP is verified before extraction, extraction is staged, `adb version` is validated, and the existing install is preserved until the atomic swap succeeds.
-- The macOS CI runner is `macos-15`; the retired `macos-13` label is no longer used.
+- The macOS CI runner is `macos-15-intel` (macOS 15 Intel), avoiding the constrained arm64 hosted-runner queue; the retired `macos-13` label is no longer used.
 - `V1_RELEASE.md` and `AI_USER_SUPPORT.md` now describe the maintainer-unit macOS flow separately from independent qualification; the host matrix is aligned.
 - `CONTRIBUTORS.md` credits the macOS contributor and the AI assistance; the macOS contributions in the pull request are provided under the project's MIT license.
 - Manual integration tests (behind the `manual` build tag): pinned Platform-Tools 37.0.3 download/SHA/staged `adb version` PASS; read-only Thor diagnostic on the connected maintainer unit PASS (`ready`, clean stock, module absent; no writes).
